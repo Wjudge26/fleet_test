@@ -1,0 +1,54 @@
+x-postgres: &postgres
+  image: postgres:16-alpine
+  environment: &pg_env
+    POSTGRES_USER: fleet
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U fleet -d $${POSTGRES_DB:-fleet}"]
+    interval: 2s
+    timeout: 3s
+    retries: 30
+
+x-app: &app
+  build: .
+  environment: &connection
+    PGUSER: fleet
+    PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+
+services:
+  db:
+    <<: *postgres
+    volumes:
+      - inventory:/var/lib/postgresql/data
+  app:
+    <<: *app
+    environment:
+      <<: *connection
+      PGHOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+  test-db:
+    <<: *postgres
+    profiles: [test]
+    tmpfs:
+      - /var/lib/postgresql/data
+    environment:
+      <<: *pg_env
+      POSTGRES_DB: fleet_test
+  tests:
+    <<: *app
+    profiles: [test]
+    environment:
+      <<: *connection
+      PGHOST: test-db
+      PGDATABASE: fleet_test
+    depends_on:
+      test-db:
+        condition: service_healthy
+    command: ["python", "-m", "pytest", "-q", "-p", "no:cacheprovider"]
+
+volumes:
+  inventory:

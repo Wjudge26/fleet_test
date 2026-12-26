@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="890" viewBox="0 0 1360 890" role="img" aria-labelledby="title desc">
+<title id="title">Fleet Test system overview</title><desc id="desc">Three people use the same web application, API and PostgreSQL database. Reports can read history later.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#182c3f} .small{font-size:18px}.medium{font-size:21px}.big{font-size:26px;font-weight:700}.heading{font-size:38px;font-weight:700;letter-spacing:-1px}.mono{font-family:Consolas,monospace;font-size:20px}</style>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7.8" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#51627a"/></marker></defs>
+<rect x="0" y="0" width="1360" height="890" fill="#ffffff" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="680" y="62" class="heading" style="fill:#1e2647;font-weight:700" text-anchor="middle">How Fleet Test works</text>
+<text x="680" y="100" class="medium" style="fill:#56617a;font-weight:normal" text-anchor="middle">Acme GPU G-104   /   Proposed system</text>
+<rect x="50" y="147" width="360" height="100" fill="#f1efff" stroke="#8772c1" stroke-width="1.6" rx="6"/>
+<text x="230" y="187" class="big" style="fill:#302752;font-weight:700" text-anchor="middle">Site technician</text>
+<text x="230" y="221" class="medium" style="fill:#40465d;font-weight:normal" text-anchor="middle">Flag, remove and reinstall</text>
+<rect x="500" y="147" width="360" height="100" fill="#f1efff" stroke="#8772c1" stroke-width="1.6" rx="6"/>
+<text x="680" y="187" class="big" style="fill:#302752;font-weight:700" text-anchor="middle">Warehouse team</text>
+<text x="680" y="221" class="medium" style="fill:#40465d;font-weight:normal" text-anchor="middle">Receive, repair and test</text>
+<rect x="950" y="147" width="360" height="100" fill="#f1efff" stroke="#8772c1" stroke-width="1.6" rx="6"/>
+<text x="1130" y="187" class="big" style="fill:#302752;font-weight:700" text-anchor="middle">Customer</text>
+<text x="1130" y="221" class="medium" style="fill:#40465d;font-weight:normal" text-anchor="middle">See their own milestones</text>
+<path d="M230 247V286H530V329" stroke="#51627a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#a)" stroke-dasharray=""/>
+<path d="M680 247V329" stroke="#51627a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#a)" stroke-dasharray=""/>
+<path d="M1130 247V286H830V329" stroke="#51627a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#a)" stroke-dasharray=""/>
+<rect x="415" y="330" width="530" height="100" fill="#f1efff" stroke="#8772c1" stroke-width="1.6" rx="6"/>
+<text x="680" y="370" class="big" style="fill:#302752;font-weight:700" text-anchor="middle">Web app</text>
+<text x="680" y="404" class="medium" style="fill:#40465d;font-weight:normal" text-anchor="middle">Inventory, scan screen and customer timeline</text>
+<path d="M680 432V515" stroke="#51627a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#a)" marker-end="url(#a)" stroke-dasharray=""/>
+<text x="701" y="479" class="small" style="fill:#526078;font-weight:normal" text-anchor="start">Request and permitted response</text>
+<rect x="415" y="517" width="530" height="100" fill="#e8f5ff" stroke="#5689ad" stroke-width="1.6" rx="6"/>
+<text x="680" y="557" class="big" style="fill:#302752;font-weight:700" text-anchor="middle">FastAPI</text>
+<text x="680" y="591" class="medium" style="fill:#40465d;font-weight:normal" text-anchor="middle">Check the role, customer and next action</text>
+<path d="M680 619V702" stroke="#51627a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#a)" marker-end="url(#a)" stroke-dasharray=""/>
+<text x="701" y="665" class="small" style="fill:#526078;font-weight:normal" text-anchor="start">Read or save one transaction</text>
+<rect x="415" y="705" width="530" height="122" fill="#e5f6f0" stroke="#37887a" stroke-width="1.6" rx="18"/>
+<text x="680" y="744" class="big" style="fill:#15584f;font-weight:700" text-anchor="middle">PostgreSQL</text>
+<text x="680" y="778" class="medium" style="fill:#192437;font-weight:normal" text-anchor="middle">GPUs, slots, work orders, tests and history</text>
+<text x="680" y="807" class="small" style="fill:#38645f;font-weight:normal" text-anchor="middle">One saved move per accepted action</text>
+<path d="M946 764H1029" stroke="#51627a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#a)" stroke-dasharray="6 6"/>
+<rect x="1031" y="709" width="279" height="112" fill="#f6f7fa" stroke="#9ba8b3" stroke-width="1.6" rx="6"/>
+<text x="1170" y="745" class="medium" style="fill:#43556b;font-weight:700" text-anchor="middle">Later</text>
+<text x="1170" y="775" class="small" style="fill:#192437;font-weight:normal" text-anchor="middle">Service reports and</text>
+<text x="1170" y="799" class="small" style="fill:#192437;font-weight:normal" text-anchor="middle">repair-time estimates</text>
+</svg>

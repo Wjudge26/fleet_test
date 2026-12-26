@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1370" viewBox="0 0 1600 1370" role="img" aria-labelledby="title desc">
+<title id="title">Fleet Test • GPU refurbishment workflow</title>
+<desc id="desc">Follow Acme G-104 through removal, warehouse work, testing, release and installation in a free Acme slot. Failed tests return to repair. Customer milestones exclude private notes. Operational data supports later forecasts.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 0 8Z" fill="#466175"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#142f44} .title{font-size:48px;font-weight:700;letter-spacing:-1.3px}.label{font-size:17px;font-weight:700;letter-spacing:2.1px}.head{font-size:25px;font-weight:700}.detail{font-size:21px}.muted{fill:#435d71}.white{fill:white}.line{fill:none;stroke:#466175;stroke-width:2.5;stroke-linejoin:round;marker-end:url(#arrow)}</style><rect x="0" y="0" width="1600" height="1370" rx="0" fill="#f4f6f9" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1600" height="164" rx="0" fill="#102d41" stroke="none" stroke-width="1.5"/>
+<text x="54" y="44" class="label" style="fill:#85dad1">FLEET TEST    /    WORKFLOW PROPOSAL</text>
+<text x="52" y="104" class="title white">One GPU through refurbishment</text>
+<text x="55" y="141" class="detail" style="fill:#d7e5ee">G-104   /   Acme   /   Dallas, tower T-07, slot 3</text>
+<rect x="1035" y="31" width="511" height="102" rx="14" fill="#203f53" stroke="none" stroke-width="1.5"/>
+<text x="1060" y="63" class="label" style="fill:#8ce2ce">CONFIRMED RETURN RULE</text>
+<text x="1060" y="104" class="head white">Any open slot for the original customer</text>
+<text x="54" y="204" class="label" style="fill:#1a568a">SITE TECHNICIAN</text>
+<text x="456" y="204" class="detail muted">The slot stays occupied until removal.</text>
+<rect x="54" y="225" width="343" height="145" rx="13" fill="white" stroke="#d0dce6" stroke-width="1.5"/>
+<rect x="70" y="242" width="44" height="36" rx="8" fill="#dfedfb" stroke="none" stroke-width="1.5"/>
+<text x="79" y="267" class="label" style="fill:#1a568a">01</text>
+<text x="126" y="269" class="head">Find the card</text>
+<text x="73" y="316" class="detail muted">Scan G-104 and check</text>
+<text x="73" y="344" class="detail muted">Acme, T-07, slot 3.</text>
+<path class="line" d="M398 298h34"/>
+<rect x="437" y="225" width="343" height="145" rx="13" fill="white" stroke="#d0dce6" stroke-width="1.5"/>
+<rect x="453" y="242" width="44" height="36" rx="8" fill="#dfedfb" stroke="none" stroke-width="1.5"/>
+<text x="462" y="267" class="label" style="fill:#1a568a">02</text>
+<text x="509" y="269" class="head">Flag the issue</text>
+<text x="456" y="316" class="detail muted">Record the cooling fault.</text>
+<text x="456" y="344" class="detail muted">Keep slot 3 occupied.</text>
+<path class="line" d="M781 298h34"/>
+<rect x="820" y="225" width="343" height="145" rx="13" fill="white" stroke="#d0dce6" stroke-width="1.5"/>
+<rect x="836" y="242" width="44" height="36" rx="8" fill="#dfedfb" stroke="none" stroke-width="1.5"/>
+<text x="845" y="267" class="label" style="fill:#1a568a">03</text>
+<text x="892" y="269" class="head">Confirm removal</text>
+<text x="839" y="316" class="detail muted">Scan the source slot.</text>
+<text x="839" y="344" class="detail muted">Slot 3 becomes free.</text>
+<path class="line" d="M1164 298h34"/>
+<rect x="1203" y="225" width="343" height="145" rx="13" fill="white" stroke="#d0dce6" stroke-width="1.5"/>
+<rect x="1219" y="242" width="44" height="36" rx="8" fill="#dfedfb" stroke="none" stroke-width="1.5"/>
+<text x="1228" y="267" class="label" style="fill:#1a568a">04</text>
+<text x="1275" y="269" class="head">Send to warehouse</text>
+<text x="1222" y="316" class="detail muted">Record the handoff.</text>
+<text x="1222" y="344" class="detail muted">Track the card in transit.</text>
+<path class="line" d="M1547 298H1570V416H29V544H50"/>
+<text x="54" y="450" class="label" style="fill:#006b60">WAREHOUSE AND REPAIR</text>
+<text x="456" y="450" class="detail muted">A failed test sends the card back for repair.</text>
+<rect x="54" y="471" width="343" height="145" rx="13" fill="white" stroke="#d0dce6" stroke-width="1.5"/>
+<rect x="70" y="488" width="44" height="36" rx="8" fill="#dbf3ec" stroke="none" stroke-width="1.5"/>
+<text x="79" y="513" class="label" style="fill:#006b60">05</text>
+<text x="126" y="515" class="head">Receive G-104</text>
+<text x="73" y="562" class="detail muted">Match the serial and</text>
+<text x="73" y="590" class="detail muted">open one work order.</text>
+<path class="line" d="M398 544h34"/>
+<rect x="437" y="471" width="343" height="145" rx="13" fill="white" stroke="#d0dce6" stroke-width="1.5"/>
+<rect x="453" y="488" width="44" height="36" rx="8" fill="#dbf3ec" stroke="none" stroke-width="1.5"/>
+<text x="462" y="513" class="label" style="fill:#006b60">06</text>
+<text x="509" y="515" class="head">Repair the card</text>
+<text x="456" y="562" class="detail muted">Record the diagnosis</text>
+<text x="456" y="590" class="detail muted">and replace the fan.</text>
+<path class="line" d="M781 544h34"/>
+<rect x="820" y="471" width="343" height="145" rx="13" fill="white" stroke="#d0dce6" stroke-width="1.5"/>
+<rect x="836" y="488" width="44" height="36" rx="8" fill="#dbf3ec" stroke="none" stroke-width="1.5"/>
+<text x="845" y="513" class="label" style="fill:#006b60">07</text>
+<text x="892" y="515" class="head">Test the repair</text>
+<text x="839" y="562" class="detail muted">Log each result.</text>
+<text x="839" y="590" class="detail muted">Pass to continue.</text>
+<path class="line" d="M1164 544h34"/>
+<rect x="1203" y="471" width="343" height="145" rx="13" fill="white" stroke="#d0dce6" stroke-width="1.5"/>
+<rect x="1219" y="488" width="44" height="36" rx="8" fill="#dbf3ec" stroke="none" stroke-width="1.5"/>
+<text x="1228" y="513" class="label" style="fill:#006b60">08</text>
+<text x="1275" y="515" class="head">Release the card</text>
+<text x="1222" y="562" class="detail muted">Approve the summary.</text>
+<text x="1222" y="590" class="detail muted">Check the latest pass.</text>
+<path class="line" d="M1547 544H1570V662H29V790H50"/>
+<path class="line" d="M991 616v22H609v-19"/>
+<rect x="705" y="622" width="190" height="32" rx="3" fill="#f4f6f9" stroke="none" stroke-width="1.5"/>
+<text x="721" y="645" class="label" style="fill:#a64c1f">FAIL  /  RETEST</text>
+<text x="54" y="696" class="label" style="fill:#584694">RETURN TO ACME</text>
+<text x="456" y="696" class="detail muted">The original slot may already be in use.</text>
+<rect x="54" y="717" width="343" height="145" rx="13" fill="white" stroke="#d0dce6" stroke-width="1.5"/>
+<rect x="70" y="734" width="44" height="36" rx="8" fill="#ece8fd" stroke="none" stroke-width="1.5"/>
+<text x="79" y="759" class="label" style="fill:#584694">09</text>
+<text x="126" y="761" class="head">Dispatch to Acme</text>
+<text x="73" y="808" class="detail muted">Record who has the card</text>
+<text x="73" y="836" class="detail muted">on the return trip.</text>
+<path class="line" d="M398 790h34"/>
+<rect x="437" y="717" width="343" height="145" rx="13" fill="white" stroke="#d0dce6" stroke-width="1.5"/>
+<rect x="453" y="734" width="44" height="36" rx="8" fill="#ece8fd" stroke="none" stroke-width="1.5"/>
+<text x="462" y="759" class="label" style="fill:#584694">10</text>
+<text x="509" y="761" class="head">Accept at the site</text>
+<text x="456" y="808" class="detail muted">Confirm G-104 arrived.</text>
+<text x="456" y="836" class="detail muted">Hold it if no slot is free.</text>
+<path class="line" d="M781 790h34"/>
+<rect x="820" y="717" width="343" height="145" rx="13" fill="white" stroke="#d0dce6" stroke-width="1.5"/>
+<rect x="836" y="734" width="44" height="36" rx="8" fill="#ece8fd" stroke="none" stroke-width="1.5"/>
+<text x="845" y="759" class="label" style="fill:#584694">11</text>
+<text x="892" y="761" class="head">Choose a free slot</text>
+<text x="839" y="808" class="detail muted">Check customer and</text>
+<text x="839" y="836" class="detail muted">vacancy at installation.</text>
+<path class="line" d="M1164 790h34"/>
+<rect x="1203" y="717" width="343" height="145" rx="13" fill="white" stroke="#d0dce6" stroke-width="1.5"/>
+<rect x="1219" y="734" width="44" height="36" rx="8" fill="#ece8fd" stroke="none" stroke-width="1.5"/>
+<text x="1228" y="759" class="label" style="fill:#584694">12</text>
+<text x="1275" y="761" class="head">Install and close</text>
+<text x="1222" y="808" class="detail muted">Acme, Austin, T-12, slot 5.</text>
+<text x="1222" y="836" class="detail muted">Save the move and job.</text>
+<rect x="54" y="926" width="1492" height="134" rx="15" fill="#ffefd9" stroke="none" stroke-width="1.5"/>
+<text x="76" y="960" class="label" style="fill:#923d11">WHEN WORK STOPS</text>
+<text x="76" y="999" class="head">Wrong serial</text>
+<text x="76" y="1031" class="detail muted">Isolate it and investigate.</text>
+<text x="446" y="999" class="head">Repeat scan</text>
+<text x="446" y="1031" class="detail muted">Keep one order and receipt.</text>
+<text x="816" y="999" class="head">No passing test</text>
+<text x="816" y="1031" class="detail muted">Hold for repair or review.</text>
+<text x="1186" y="999" class="head">Wrong or taken slot</text>
+<text x="1186" y="1031" class="detail muted">Reject the move. Try again.</text>
+<rect x="54" y="1080" width="1492" height="123" rx="15" fill="#14374a" stroke="none" stroke-width="1.5"/>
+<text x="78" y="1113" class="label" style="fill:#89e2d0">CUSTOMER TIMELINE    /    ACME ONLY</text>
+<text x="78" y="1152" class="head white">Issue flagged</text>
+<path d="M269 1143h33" stroke="#8eddd0" stroke-width="2"/><path d="M294 1136l8 7-8 7" stroke="#8eddd0" stroke-width="2" fill="none"/><text x="326" y="1152" class="head white">In transit</text>
+<path d="M517 1143h33" stroke="#8eddd0" stroke-width="2"/><path d="M542 1136l8 7-8 7" stroke="#8eddd0" stroke-width="2" fill="none"/><text x="574" y="1152" class="head white">Received</text>
+<path d="M765 1143h33" stroke="#8eddd0" stroke-width="2"/><path d="M790 1136l8 7-8 7" stroke="#8eddd0" stroke-width="2" fill="none"/><text x="822" y="1152" class="head white">Under repair</text>
+<path d="M1013 1143h33" stroke="#8eddd0" stroke-width="2"/><path d="M1038 1136l8 7-8 7" stroke="#8eddd0" stroke-width="2" fill="none"/><text x="1070" y="1152" class="head white">Test passed</text>
+<path d="M1261 1143h33" stroke="#8eddd0" stroke-width="2"/><path d="M1286 1136l8 7-8 7" stroke="#8eddd0" stroke-width="2" fill="none"/><text x="1318" y="1152" class="head white">Reinstalled</text>
+<text x="78" y="1185" class="detail" style="fill:#d2e4ed">Publish dated milestones and a repair summary. Keep internal notes, raw tests and other customers’ GPUs private.</text>
+<text x="54" y="1251" class="label" style="fill:#39586f">LATER    /    OPERATIONS AND MACHINE LEARNING</text>
+<text x="54" y="1294" class="head">Use the event history</text>
+<text x="54" y="1329" class="detail muted">Measure wait times and repeat repairs.</text>
+<text x="566" y="1294" class="head">Estimate time to release</text>
+<text x="566" y="1329" class="detail muted">Compare predictions with past medians.</text>
+<text x="1078" y="1294" class="head">Review each estimate</text>
+<text x="1078" y="1329" class="detail muted">Staff decide what to share and when.</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+<title id="title">Warehouse receiving screen</title><desc id="desc">Proposed warehouse screen for G-104 in transit to the Dallas warehouse. The worker selects bench B-02 and confirms receipt.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#182c3f} .small{font-size:18px}.medium{font-size:21px}.big{font-size:26px;font-weight:700}.heading{font-size:38px;font-weight:700;letter-spacing:-1px}.mono{font-family:Consolas,monospace;font-size:20px}</style>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7.8" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#51627a"/></marker></defs>
+<rect x="0" y="0" width="1440" height="900" fill="#f4f7f9" stroke="none" stroke-width="1.6" rx="0"/>
+<rect x="0" y="0" width="1440" height="82" fill="#102e40" stroke="none" stroke-width="1.6" rx="0"/>
+<rect x="56" y="27" width="7" height="30" fill="#77d7c7" stroke="none" stroke-width="1.6" rx="2"/>
+<rect x="67" y="27" width="7" height="24" fill="#77d7c7" stroke="none" stroke-width="1.6" rx="2"/>
+<rect x="78" y="27" width="7" height="18" fill="#77d7c7" stroke="none" stroke-width="1.6" rx="2"/>
+<text x="100" y="51" class="big" style="fill:#fff;font-weight:700" text-anchor="start">Fleet Test</text>
+<text x="310" y="50" class="medium" style="fill:#c2d6e2;font-weight:normal" text-anchor="start">Inventory</text>
+<text x="452" y="50" class="medium" style="fill:#fff;font-weight:700" text-anchor="start">Receiving</text>
+<rect x="451" y="78" width="100" height="4" fill="#72dbbf" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="605" y="50" class="medium" style="fill:#c2d6e2;font-weight:normal" text-anchor="start">Work orders</text>
+<text x="1382" y="50" class="small" style="fill:#d7e8ef;font-weight:400" text-anchor="end">Warehouse worker   /   Demo</text>
+<text x="58" y="154" class="heading" style="fill:#102e40;font-weight:700" text-anchor="start">Receive a GPU</text>
+<text x="58" y="193" class="medium" style="fill:#506579;font-weight:normal" text-anchor="start">Scan a serial, confirm the shipment and choose a bench.</text>
+<rect x="58" y="233" width="810" height="607" fill="#fff" stroke="#d5dee5" stroke-width="1.6" rx="16"/>
+<rect x="899" y="233" width="482" height="607" fill="#fff" stroke="#d5dee5" stroke-width="1.6" rx="16"/>
+<text x="94" y="285" class="medium" style="fill:#102e40;font-weight:700" text-anchor="start">GPU serial</text>
+<rect x="94" y="303" width="556" height="64" fill="#fff" stroke="#238575" stroke-width="1.6" rx="8"/>
+<rect x="115" y="322" width="2" height="26" fill="#102e40" stroke="none" stroke-width="1.6" rx="0"/>
+<rect x="120" y="322" width="5" height="26" fill="#102e40" stroke="none" stroke-width="1.6" rx="0"/>
+<rect x="125" y="322" width="2" height="26" fill="#102e40" stroke="none" stroke-width="1.6" rx="0"/>
+<rect x="130" y="322" width="3" height="26" fill="#102e40" stroke="none" stroke-width="1.6" rx="0"/>
+<rect x="135" y="322" width="2" height="26" fill="#102e40" stroke="none" stroke-width="1.6" rx="0"/>
+<rect x="140" y="322" width="6" height="26" fill="#102e40" stroke="none" stroke-width="1.6" rx="0"/>
+<rect x="145" y="322" width="2" height="26" fill="#102e40" stroke="none" stroke-width="1.6" rx="0"/>
+<text x="169" y="344" class="big" style="fill:#102e40;font-weight:700" text-anchor="start">G-104</text>
+<rect x="667" y="303" width="166" height="64" fill="#f3f7f9" stroke="#ccd7de" stroke-width="1.6" rx="8"/>
+<text x="750" y="343" class="medium" style="fill:#102e40;font-weight:700" text-anchor="middle">Look up</text>
+<path d="M94 400H832" stroke="#d5dee5" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"   stroke-dasharray=""/>
+<text x="94" y="454" class="heading" style="fill:#102e40;font-weight:700" text-anchor="start">G-104</text>
+<rect x="648" y="418" width="184" height="45" fill="#fff1d7" stroke="none" stroke-width="1.6" rx="22"/>
+<text x="740" y="448" class="medium" style="fill:#805010;font-weight:700" text-anchor="middle">In transit</text>
+<text x="94" y="505" class="medium" style="fill:#506579;font-weight:normal" text-anchor="start">Customer</text>
+<text x="302" y="505" class="medium" style="fill:#102e40;font-weight:700" text-anchor="start">Acme</text>
+<text x="94" y="549" class="medium" style="fill:#506579;font-weight:normal" text-anchor="start">Sent from</text>
+<text x="302" y="549" class="medium" style="fill:#102e40;font-weight:700" text-anchor="start">Dallas  /  T-07  /  Slot 3</text>
+<text x="94" y="593" class="medium" style="fill:#506579;font-weight:normal" text-anchor="start">Destination</text>
+<text x="302" y="593" class="medium" style="fill:#102e40;font-weight:700" text-anchor="start">Dallas warehouse</text>
+<text x="94" y="662" class="medium" style="fill:#102e40;font-weight:700" text-anchor="start">Receiving bench</text>
+<rect x="94" y="681" width="280" height="61" fill="#fff" stroke="#a7b5c1" stroke-width="1.6" rx="8"/>
+<text x="115" y="719" class="medium" style="fill:#102e40;font-weight:normal" text-anchor="start">B-02</text>
+<path d="M333 707l7 7 7 -7" stroke="#102e40" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"   stroke-dasharray=""/>
+<rect x="398" y="681" width="434" height="61" fill="#00695c" stroke="none" stroke-width="1.6" rx="8"/>
+<text x="615" y="719" class="medium" style="fill:#fff;font-weight:700" text-anchor="middle">Receive GPU</text>
+<text x="94" y="796" class="small" style="fill:#506579;font-weight:normal" text-anchor="start">Receipt opens one work order and updates Acme’s timeline.</text>
+<text x="933" y="288" class="big" style="fill:#102e40;font-weight:700" text-anchor="start">Recent activity</text>
+<path d="M945 349V463" stroke="#c4d5de" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"   stroke-dasharray=""/>
+<rect x="937" y="338" width="16" height="16" fill="#00695c" stroke="none" stroke-width="1.6" rx="8"/>
+<text x="972" y="351" class="medium" style="fill:#102e40;font-weight:700" text-anchor="start">Dispatched to warehouse</text>
+<text x="972" y="383" class="small" style="fill:#506579;font-weight:normal" text-anchor="start">11:20 AM    /    Dallas site team</text>
+<rect x="937" y="449" width="16" height="16" fill="#97adba" stroke="none" stroke-width="1.6" rx="8"/>
+<text x="972" y="462" class="medium" style="fill:#102e40;font-weight:700" text-anchor="start">Removed from slot 3</text>
+<text x="972" y="494" class="small" style="fill:#506579;font-weight:normal" text-anchor="start">10:45 AM    /    Site technician</text>
+<rect x="937" y="560" width="16" height="16" fill="#97adba" stroke="none" stroke-width="1.6" rx="8"/>
+<path d="M945 464V555" stroke="#c4d5de" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"   stroke-dasharray=""/>
+<text x="972" y="573" class="medium" style="fill:#102e40;font-weight:700" text-anchor="start">Cooling issue flagged</text>
+<text x="972" y="605" class="small" style="fill:#506579;font-weight:normal" text-anchor="start">9:30 AM    /    Site technician</text>
+<rect x="927" y="659" width="426" height="149" fill="#eaf5f2" stroke="none" stroke-width="1.6" rx="12"/>
+<text x="949" y="699" class="small" style="fill:#00695c;font-weight:700" text-anchor="start">Customer update on receipt</text>
+<text x="949" y="740" class="big" style="fill:#102e40;font-weight:700" text-anchor="start">Received at warehouse</text>
+<text x="949" y="777" class="small" style="fill:#506579;font-weight:normal" text-anchor="start">Acme sees the date and status.</text>
+</svg>

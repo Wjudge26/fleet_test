@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPU inventory</title>
+  <link rel="stylesheet" href="/static/inventory.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>GPU inventory</h1>
+      <a href="/openapi.json">API schema</a>
+    </header>
+    <div class="inventory">
+      <table>
+        <caption>{{ role | capitalize }} demo</caption>
+        <thead>
+          <tr>
+            <th>Serial</th><th>Customer</th><th>Site</th><th>Tower</th><th>Slot</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for card in cards %}
+          <tr>
+            <th scope="row">{{ card.serial }}</th>
+            <td>{{ card.customer }}</td>
+            <td>{{ card.site }}</td>
+            <td>{{ card.tower }}</td>
+            <td>{{ card.slot }}</td>
+            <td>{{ card.status }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
