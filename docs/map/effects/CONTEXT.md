@@ -15,7 +15,11 @@ Start with the row closest to the proposed change. Follow the record's **Hits** 
 
 [Record a repair and test attempt](../../TICKETS.md#ft-08-record-a-repair-and-test-attempt) starts with the open [work order](../objects/service/WorkOrder.md) created at [receipt](../processes/Receipt.md). Follow its [event](../objects/service/Event.md) to the [staff detail query](../../../app/main.py#L119). Check [Acme history](../objects/access/History.md) before exposing any new fields.
 
-The [proposed test_runs table](../../ARCHITECTURE.md#L36) describes planned storage. Compare it with [the actual order columns](../../../db/migrations/004_receiving.sql#L6). Confirm FT-06 and agree on the required test before implementation. FT-09 owns release approval.
+The [staff queue](../../../app/main.py#L315) lists open orders by receipt time. [Recording work](../../../app/main.py#L379) locks one order before checking its history. The [repair and test migration](../../../db/migrations/005_test_runs.sql) stores each revision and attempt. See [decision 004](../../DECISIONS.md#004-pass-the-simulated-cooling-test-at-80c-or-below) and [repair checks](../../../tests/test_repair.py).
+
+## FT-09
+
+[Warehouse QA approval and dispatch](../../../app/release.py#L6) recheck the current test under lock. [Approval evidence](../../../db/migrations/006_release.sql) stays private. At shipment only the approved summary joins [Acme history](../objects/access/History.md). [Release checks](../../../tests/test_release.py) cover invalidation, retry and customer scope. FT-10 starts with a returning GPU, its original customer and an open order.
 
 ## Incoming references
 

@@ -6,12 +6,12 @@ universe: live
 status: verified
 verified: 2026-12-27
 revision: main@d33d212
-description: Acme sees three dated updates after four staff actions in the demo.
+description: Acme sees three updates through receipt, then one approved summary at return dispatch.
 ---
 
 # Read the customer timeline
 
-Acme sees three dated updates after four staff actions in the demo.
+Acme sees three dated updates through receipt. Return dispatch adds the approved summary once.
 
 ## Input → Movement → Output
 
@@ -23,9 +23,9 @@ A removal contains internal location data. Selecting allowed actions and fields 
 
 ## Steps
 
-1. Use staff detail for the staff role. [app/main.py:135](../../../app/main.py#L135)
-2. For Acme, join only flag, dispatch and receive. Filter ownership and order dated milestones by version. [app/main.py:141](../../../app/main.py#L141)
-3. Return 404 for a missing or foreign GPU. The page uses the same handler and both paths reject edits. [app/main.py:150](../../../app/main.py#L150) and [app/main.py:155](../../../app/main.py#L155) and [app/main.py:160](../../../app/main.py#L160)
+1. Use staff detail for the staff role. [app/main.py:139](../../../app/main.py#L139)
+2. For Acme, include flag, dispatch, receive and release. Join the summary by serial and shipment version. Filter ownership and order dated milestones by version. [app/main.py:143](../../../app/main.py#L143)
+3. Return 404 for a missing or foreign GPU. The page uses the same handler and both paths reject edits. [app/main.py:155](../../../app/main.py#L155) and [app/main.py:163](../../../app/main.py#L163) and [app/main.py:169](../../../app/main.py#L169)
 
 ## If you change this
 
@@ -42,5 +42,5 @@ A removal contains internal location data. Selecting allowed actions and fields 
 ## See
 
 - Objects: [Customer](../objects/placement/Customer.md) · [GPU](../objects/placement/GPU.md) · [Event](../objects/service/Event.md) · [History](../objects/access/History.md)
-- Source: [app/main.py:135](../../../app/main.py#L135)
+- Source: [app/main.py:139](../../../app/main.py#L139)
 - [Regression tests](../../../tests/test_history.py)

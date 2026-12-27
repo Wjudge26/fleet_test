@@ -96,7 +96,9 @@
         <time datetime="{{ event.occurred_at.isoformat() }}">{{ event.occurred_at | utc_date }} · {{ event.actor }} · {{ event.custodian }}</time>
         <p>{{ event.site }} {{ event.tower }} slot {{ event.slot }}
           {% if event.destination %} to {{ event.destination }}{% endif %}
-          {% if event.order_id %} · Work order #{{ event.order_id }} · Bench {{ event.bench }}{% endif %}
+          {% if event.order_id %} · <a href="/work-orders/{{ event.order_id }}">Work order #{{ event.order_id }}</a>{% endif %}
+          {% if event.bench %} · Bench {{ event.bench }}{% endif %}
+          {% if event.summary %} · {{ event.summary }} · Warehouse QA lead approved test #{{ event.attempt }}{% endif %}
           {% if event.milestone %} · {{ event.milestone }}{% endif %}</p>
       </li>
       {% endfor %}

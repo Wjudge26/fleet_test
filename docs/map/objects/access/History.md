@@ -19,9 +19,9 @@ The staff record includes private repair details. The API selects public fields 
 
 ## Shape
 
-- The customer query requires matching serial and owner. It returns serial, status and dated milestones for flag, dispatch and receive in version order. [app/main.py:140](../../../../app/main.py#L140)
-- Both page and API reject edit requests. [app/main.py:160](../../../../app/main.py#L160)
-- Demo roles come from a header. [app/main.py:26](../../../../app/main.py#L26)
+- The customer query requires matching serial and owner. It returns serial, status and dated milestones for flag, dispatch, receipt and return in version order. Only a return includes the approved summary. [app/main.py:143](../../../../app/main.py#L143)
+- Both page and API reject edit requests. [app/main.py:169](../../../../app/main.py#L169)
+- Demo roles come from a header. [app/main.py:27](../../../../app/main.py#L27)
 
 ## Connected to
 
@@ -44,5 +44,5 @@ The staff record includes private repair details. The API selects public fields 
 
 ## See
 
-- Source: [app/main.py:140](../../../../app/main.py#L140)
+- Source: [app/main.py:143](../../../../app/main.py#L143)
 - [Regression tests](../../../../tests/test_history.py)

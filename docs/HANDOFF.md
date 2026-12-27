@@ -22,9 +22,15 @@ The customer view selects the original customer on the server and exposes only s
 
 ## Next step
 
-When Billy starts the next milestone, open the [FT-08 change guide](map/effects/CONTEXT.md#ft-08). Verify FT-06 on Trello and agree on the required test. Start from the open work order. The review question is whether a failed repair test can ever authorize release. Stop here until that work is requested.
+On `M3`, FT-08 and FT-09 passed [local checks](RUN.md). Billy chose the simulated Warehouse QA lead for [release](DECISIONS.md#005-warehouse-qa-lead-approves-return-dispatch). FT-07 was in review on Trello. Its history and isolation tests passed locally. Next is FT-10 after Billy tries the return. Keep the current customer and order until installation in a vacant slot belonging to that customer.
 
-At the next checkpoint, main and origin/main matched after the merge of PR #2. The repo now includes [ICM Architect](../.agents/skills/icm-architect/SKILL.md). Use `$icm-architect` for a requested workspace audit. Installation left the existing project layout intact. FT-08 remains the next product ticket.
+The [migration](../db/migrations/005_test_runs.sql) adds private repairs and cooling attempts to the existing order. [Staff routes](../app/main.py#L315) feed the [queue and bench forms](../app/templates/work_order.html). The shared layout, receiving link, service script and inventory CSS connect those forms to the app. [Repair tests](../tests/test_repair.py) cover customer privacy, retries, closed orders and competing submissions.
+
+[G-104](http://127.0.0.1:32772/work-orders/2) has a current pass in the local preview. Choose **Review as Warehouse QA lead**, **Approve summary**, then **Dispatch to Acme**. Open [Acme history](http://127.0.0.1:32772/gpus/G-104/history) to see one approved update. Find a new port with `docker compose -p fleet-m3-ft08-f2b904 port app 8000`.
+
+The [QA migration](../db/migrations/006_release.sql) links an approval to a test. [Return handling](../app/release.py) checks the latest evidence under lock and writes custody and the dated event in one transaction. The work order, inventory and history templates show the result. [FT-09 checks](../tests/test_release.py) exercise concurrent release, privacy and restart. Review question for FT-10: can a conflicting installation leave a closed job or a second occupant?
+
+The repo includes [ICM Architect](../.agents/skills/icm-architect/SKILL.md). Use `$icm-architect` for a requested workspace audit.
 
 The [system map](map/AGENTS.md) covers the running demo through warehouse receipt and customer history. See the [walkthrough results](map/check.md). The Git ignore exception exposes the existing [build skill](../.agents/skills/build/SKILL.md) for inclusion with these local changes.
 

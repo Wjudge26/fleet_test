@@ -37,7 +37,7 @@
         <script src="/static/service.js"></script>
         {% else %}
         <div class="notice" role="status">
-          <h2>Work order #{{ last.order_id }}</h2>
+          <h2><a href="/work-orders/{{ last.order_id }}">Work order #{{ last.order_id }}</a></h2>
           <p>Received at {{ last.bench }} on {{ last.occurred_at.strftime('%d %b %Y, %H:%M:%S %Z') }}</p>
         </div>
         <a href="/receiving">Scan next GPU</a>

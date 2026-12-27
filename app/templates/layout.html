@@ -56,13 +56,16 @@
         <a href="{{ home }}" {% if request.url.path == home %}aria-current="page"{% endif %}>{{ icon('inventory') }}Inventory</a>
         {% if role == "staff" %}
         <a href="/receiving" {% if request.url.path == "/receiving" %}aria-current="page"{% endif %}>{{ icon('truck') }}Receiving</a>
-        <a class="api" href="/openapi.json">API schema {{ icon('external') }}</a>
+        <a href="/work-orders" {% if request.url.path.startswith("/work-orders") %}aria-current="page"{% endif %}>Work orders</a>
         {% endif %}
       </nav>
       {% if role == "staff" %}
       <details>
-        <summary><span class="avatar">{{ icon('user') }}</span>Staff demo {{ icon('down') }}</summary>
-        <a href="/acme">Acme demo</a>
+        <summary><span class="avatar">{{ icon('user') }}</span>{{ "QA lead demo" if qa else "Staff demo" }} {{ icon('down') }}</summary>
+        <div>
+          <a href="/acme">Acme demo</a>
+          <a href="/openapi.json">API schema {{ icon('external') }}</a>
+        </div>
       </details>
       {% else %}
       <span class="customer"><span class="avatar">{{ icon('user') }}</span>Acme demo</span>

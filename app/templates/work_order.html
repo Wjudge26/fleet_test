@@ -1,0 +1,123 @@
+{% extends "layout.html" %}
+{% block title %}Work orders{% if order %} · {{ order.serial }}{% endif %}{% endblock %}
+{% block content %}
+  {% if not order %}
+  <header class="heading">
+    <h1>Work orders</h1>
+    <a href="/receiving">Receive a GPU</a>
+  </header>
+  <section class="sheet">
+    <h2>Repair queue</h2>
+    {% if orders %}
+    <ol class="timeline">
+      {% for job in orders %}
+      <li>
+        <a href="/work-orders/{{ job.order_id }}">{{ job.serial }} · Work order #{{ job.order_id }}</a>
+        <time datetime="{{ job.occurred_at.isoformat() }}">{{ job.bench }} · Received {{ job.occurred_at | utc_date }}</time>
+        <p>{{ job.diagnosis or "Awaiting diagnosis" }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p>No GPUs are waiting at a repair bench.</p>
+    {% endif %}
+  </section>
+  {% else %}
+  <a class="back" href="/work-orders">{{ icon('back') }}Work orders</a>
+  <header class="heading">
+    <h1>{{ order.serial }} · Work order #{{ order.order_id }}</h1>
+    <span>Bench {{ order.bench }} · Revision {{ order.revision }}</span>
+  </header>
+  <div class="receiving">
+    <section class="sheet">
+      <h2>Bench record</h2>
+      <dl>
+        <dt>Reported issue</dt><dd>{{ order.symptom }}</dd>
+        <dt>Diagnosis</dt><dd>{{ order.diagnosis or "Pending" }}</dd>
+      </dl>
+      {% if order.status == "Returning" and order.approval and order.approval.release_version %}
+      <p class="notice">Returning to {{ order.destination }} with the {{ order.custodian | lower }}. This order stays open until installation.</p>
+      <a href="/?serial={{ order.serial | urlencode }}">View custody history</a>
+      {% elif order.closed_at or order.status != "Received" %}
+      <p class="notice">This order is no longer at the repair bench.</p>
+      {% else %}
+      {% set latest = order.entries | last %}
+      <p class="notice">
+        {% if not latest or not latest.attempt %}Cooling test required for revision {{ order.revision }}.
+        {% elif latest.passed %}Cooling test passed for revision {{ order.revision }}. Attempt #{{ latest.attempt }}.
+        {% else %}Cooling test failed. Keep this order open for repair and retest.{% endif %}
+      </p>
+      {% if qa %}
+      <a href="/work-orders/{{ order.order_id }}">Back to technician view</a>
+      {% if latest and latest.passed %}
+      {% set step = "release" if order.approval else "approve" %}
+      <form class="work-entry" method="post" action="/api/work-orders/{{ order.order_id }}/{{ step }}"
+            data-version="{{ order.version }}" data-request="{{ release_id }}" data-role="qa_lead">
+        <h3>Warehouse QA lead</h3>
+        <p>Return {{ order.serial }} to {{ order.customer }}.</p>
+        {% set public_text = order.approval.summary if order.approval else summary %}
+        <p>Customer summary: <strong>{{ public_text }}</strong></p>
+        <input type="hidden" name="summary" value="{{ public_text }}">
+        {% if order.approval %}
+        <button type="submit">Dispatch to {{ order.customer }}</button>
+        {% else %}
+        <button type="submit">Approve summary</button>
+        {% endif %}
+        <p role="alert"></p>
+      </form>
+      {% endif %}
+      {% else %}
+      {% if latest and latest.passed %}
+      <a href="?qa=true">Review as Warehouse QA lead</a>
+      {% endif %}
+      <form class="work-entry" action="/api/work-orders/{{ order.order_id }}/entries" method="post"
+            data-version="{{ order.version }}" data-request="{{ test_id }}">
+        <label for="temperature">Cooling test (°C)</label>
+        <div class="lookup">
+          <input type="number" id="temperature" name="temperature_c" required step="any" aria-describedby="rule">
+          <button type="submit">Record test</button>
+        </div>
+        <p id="rule">The simulated test passes at 80°C or below.</p>
+        <p role="alert"></p>
+      </form>
+      <form class="work-entry" action="/api/work-orders/{{ order.order_id }}/entries" method="post"
+            data-version="{{ order.version }}" data-request="{{ repair_id }}">
+        <label for="diagnosis">Diagnosis</label>
+        <input id="diagnosis" name="diagnosis" maxlength="500" required>
+        <label for="work">Repair performed</label>
+        <input id="work" name="work_done" maxlength="500" required>
+        <button type="submit">Record repair</button>
+        <p role="alert"></p>
+      </form>
+      {% endif %}
+      <script src="/static/service.js"></script>
+      {% endif %}
+    </section>
+    <aside class="sheet">
+      <h2>Staff history</h2>
+      <ol class="timeline">
+        <li>Received at {{ order.bench }}<time datetime="{{ order.received_at.isoformat() }}">{{ order.received_at | utc_date }}</time></li>
+        {% for entry in order.entries %}
+        <li>
+          {% if entry.attempt %}
+          <strong>Cooling test #{{ entry.attempt }}</strong> {{ status("Pass" if entry.passed else "Fail") }}
+          <p>{{ entry.temperature_c }}°C · Revision {{ entry.revision }}</p>
+          {% else %}
+          <strong>Repair revision {{ entry.revision }}</strong>
+          <p>{{ entry.diagnosis }} · {{ entry.work_done }}</p>
+          {% endif %}
+          <time datetime="{{ entry.occurred_at.isoformat() }}">{{ entry.occurred_at | utc_date }} · {{ entry.technician }}</time>
+        </li>
+        {% endfor %}
+        {% if order.approval %}
+        <li>
+          <strong>Warehouse QA lead approved the summary for test #{{ order.approval.attempt }}</strong>
+          <p>{{ order.approval.summary }}</p>
+          <time datetime="{{ order.approval.approved_at.isoformat() }}">{{ order.approval.approved_at | utc_date }}</time>
+        </li>
+        {% endif %}
+      </ol>
+    </aside>
+  </div>
+  {% endif %}
+{% endblock %}

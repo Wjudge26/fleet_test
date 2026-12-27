@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from app.database import connect, setup
 from app.receiving import BENCHES, Receive, receive_gpu
+from app.release import record_release
 
 
 @asynccontextmanager
@@ -115,8 +116,11 @@ def get_gpu(serial: str, role: Role):
             if gpu:
                 gpu["events"] = db.execute(
                     """SELECT version, occurred_at, actor, action, symptom, source_slot_id, site,
-                              tower, slot, milestone, status, destination, custodian, bench, order_id
-                       FROM gpu_events LEFT JOIN work_orders USING (serial, version)
+                              tower, slot, milestone, status, destination, custodian, bench,
+                              COALESCE(w.order_id, s.order_id) AS order_id,
+                              s.summary, s.approved_by, s.approved_at, s.attempt
+                       FROM gpu_events LEFT JOIN work_orders w USING (serial, version)
+                       LEFT JOIN return_shipments s USING (serial, version)
                        WHERE serial = %s AND version <= %s ORDER BY version""",
                     (serial, gpu["version"]),
                 ).fetchall()
@@ -139,11 +143,14 @@ def history(serial: str, role: Role):
         # Scope the GPU and project only approved customer updates.
         gpu = db.execute(
             """SELECT g.serial, g.status,
-                      COALESCE(json_agg(json_build_object(
+                      COALESCE(json_agg(jsonb_build_object(
                           'milestone', e.milestone, 'occurred_at', e.occurred_at
-                      ) ORDER BY e.version) FILTER (WHERE e.milestone IS NOT NULL), '[]') AS events
+                      ) || CASE WHEN s.summary IS NULL THEN '{}'::jsonb
+                                ELSE jsonb_build_object('summary', s.summary) END
+                      ORDER BY e.version) FILTER (WHERE e.milestone IS NOT NULL), '[]') AS events
                FROM gpus g LEFT JOIN gpu_events e
-                 ON e.serial = g.serial AND e.action IN ('flag', 'dispatch', 'receive')
+                 ON e.serial = g.serial AND e.action IN ('flag', 'dispatch', 'receive', 'release')
+               LEFT JOIN return_shipments s ON (s.serial, s.version) = (e.serial, e.version)
                WHERE g.serial = %s AND g.customer_id = %s
                GROUP BY g.serial""", (serial, role)
         ).fetchone()
@@ -276,3 +283,140 @@ def update_note(serial: str, note: Note, role: Role):
         if not gpu:
             raise HTTPException(404, "GPU not found")
         return gpu
+
+
+class Repair(Action):
+    diagnosis: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+    work_done: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+
+
+class CoolingTest(Action):
+    temperature_c: float = Field(strict=True, allow_inf_nan=False)
+
+
+COOLING_SUMMARY = "Cooling test passed."
+
+
+class Release(Action):
+    summary: Literal[COOLING_SUMMARY]
+
+
+@app.post("/api/work-orders/{order_id}/approve")
+def approve(order_id: int, body: Release, role: str = Header("", alias="X-Demo-Role")):
+    return record_release(order_id, body, role, "approve")
+
+
+@app.post("/api/work-orders/{order_id}/release")
+def release(order_id: int, body: Release, role: str = Header("", alias="X-Demo-Role")):
+    return record_release(order_id, body, role, "release")
+
+
+@app.get("/work-orders")
+def work_queue(request: Request, role: Role = "staff"):
+    if role != "staff":
+        raise HTTPException(403, "Staff access required")
+    with connect() as db:
+        orders = db.execute(
+            """SELECT order_id, serial, bench, occurred_at,
+                      (SELECT diagnosis FROM repairs WHERE repairs.order_id = w.order_id
+                       ORDER BY revision DESC LIMIT 1) AS diagnosis
+               FROM work_orders w JOIN gpu_events USING (serial, version)
+               JOIN gpus g USING (serial)
+               WHERE closed_at IS NULL AND g.status = 'Received'
+               ORDER BY occurred_at, order_id"""
+        ).fetchall()
+    return templates.TemplateResponse(request, "work_order.html", {"orders": orders, "role": role})
+
+
+def order_history(db, order_id):
+    return db.execute(
+        """SELECT * FROM work_order_history WHERE order_id = %s
+           ORDER BY revision, attempt NULLS FIRST""", (order_id,)
+    ).fetchall()
+
+
+@app.get("/api/work-orders/{order_id}")
+def work_order(order_id: int, role: Role):
+    if role != "staff":
+        raise HTTPException(403, "Staff access required")
+    with connect() as db:
+        order = db.execute(
+            """SELECT w.order_id, w.serial, w.bench, w.closed_at, g.status, e.symptom,
+                      c.name AS customer, g.custodian, g.destination,
+                      r.occurred_at AS received_at
+               FROM work_orders w JOIN gpus g ON g.serial = w.serial
+               JOIN customers c ON c.id = g.customer_id
+               JOIN gpu_events r ON (r.serial, r.version) = (w.serial, w.version)
+               JOIN gpu_events e ON e.serial = w.serial AND e.version = (
+                   SELECT max(version) FROM gpu_events
+                   WHERE serial = w.serial AND version < w.version AND action = 'flag')
+               WHERE w.order_id = %s""", (order_id,)
+        ).fetchone()
+        if not order:
+            raise HTTPException(404, "Work order not found")
+        entries = order_history(db, order_id)
+        order["approval"] = db.execute(
+            """SELECT attempt, summary, approved_by, approved_at, release_version
+               FROM release_approvals WHERE order_id = %s AND version = %s""",
+            (order_id, len(entries)),
+        ).fetchone()
+    order["entries"] = entries
+    order["diagnosis"] = next((e["diagnosis"] for e in reversed(entries) if e["diagnosis"]), None)
+    order["version"] = len(entries)
+    order["revision"] = entries[-1]["revision"] if entries else 0
+    return order
+
+
+@app.get("/work-orders/{order_id}")
+def work_order_page(request: Request, order_id: int, role: Role = "staff", qa: bool = False):
+    return templates.TemplateResponse(request, "work_order.html", {
+        "role": role, "order": work_order(order_id, role), "test_id": uuid4(), "repair_id": uuid4(),
+        "release_id": uuid4(), "summary": COOLING_SUMMARY, "qa": qa,
+    })
+
+
+@app.post("/api/work-orders/{order_id}/entries", status_code=201)
+def record_entry(order_id: int, body: CoolingTest | Repair, role: Role):
+    if role != "staff":
+        raise HTTPException(403, "Staff access required")
+    with connect() as db:
+        order = db.execute(
+            """SELECT closed_at, status FROM work_orders JOIN gpus USING (serial)
+               WHERE order_id = %s FOR UPDATE OF gpus, work_orders""", (order_id,)
+        ).fetchone()
+        if not order:
+            raise HTTPException(404, "Work order not found")
+        if order["closed_at"] or order["status"] != "Received":
+            raise HTTPException(409, "This order is no longer at the repair bench.")
+
+        # Read the log after acquiring the lock so a stale test cannot attach to a new repair.
+        entries = order_history(db, order_id)
+        if body.version < len(entries):
+            saved = entries[body.version]
+            if all(saved[key] == value for key, value in body.model_dump(exclude={"version"}).items()):
+                return saved
+        if body.version != len(entries):
+            raise HTTPException(409, "The order changed. Refresh before recording more work.")
+        if any(entry["request_id"] == body.request_id for entry in entries):
+            raise HTTPException(409, "Request ID already used")
+
+        revision = entries[-1]["revision"] if entries else 0
+        if isinstance(body, Repair):
+            entry = db.execute(
+                """INSERT INTO repairs (order_id, revision, diagnosis, work_done, technician, request_id)
+                   VALUES (%s, %s, %s, %s, %s, %s)
+                   ON CONFLICT (request_id) DO NOTHING""",
+                (order_id, revision + 1, body.diagnosis, body.work_done, role, body.request_id),
+            )
+        else:
+            # Each repair contributes one entry. The remaining entries are tests.
+            attempt = len(entries) - revision + 1
+            entry = db.execute(
+                """INSERT INTO test_runs (order_id, attempt, revision, temperature_c, technician, request_id)
+                   VALUES (%s, %s, %s, %s, %s, %s)
+                   ON CONFLICT (request_id) DO NOTHING""",
+                (order_id, attempt, revision, body.temperature_c, role, body.request_id),
+            )
+        if not entry.rowcount:
+            raise HTTPException(409, "Request ID already used")
+        return order_history(db, order_id)[-1]

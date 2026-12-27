@@ -27,7 +27,7 @@ A retry after a lost response must return the same order. The handler reads the 
 - **owns:** The bench assignment and closure timestamp.
 - **owned-by:** The [event](Event.md) selected by the receipt handler.
 - **joins:** [Staff detail](../../../../app/main.py#L119) on serial and version.
-- **looks-like-but-is-not:** An individual repair attempt is [planned in FT-08](../../../TICKETS.md#ft-08-record-a-repair-and-test-attempt).
+- **Separate records:** Each [cooling attempt](../../../../db/migrations/005_test_runs.sql) belongs to one revision. The [QA review](../../../../app/release.py#L6) binds approval to a passing attempt. Dispatch leaves the order open.
 
 ## If you change this
 

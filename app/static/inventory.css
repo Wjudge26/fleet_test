@@ -67,8 +67,7 @@ p { margin-top: 0.5rem; }
   height: 3px;
   background: #75a6ff;
 }
-.api { font-size: 0.875rem; margin-left: auto; }
-.api svg, summary > svg { width: 16px; }
+details a svg, summary > svg { width: 16px; }
 details { position: relative; }
 summary { list-style: none; cursor: pointer; }
 summary::-webkit-details-marker { display: none; }
@@ -81,14 +80,14 @@ summary::-webkit-details-marker { display: none; }
   background: #304463;
   border-radius: 50%;
 }
-details a {
+details > div {
   position: absolute;
   z-index: 1;
   right: 0;
   top: 100%;
   min-width: 100%;
   white-space: nowrap;
-  padding: 0.75rem 1rem;
+  padding: 0.25rem 1rem;
   border-radius: var(--radius);
   background: #233857;
 }
@@ -194,11 +193,17 @@ td svg { width: 16px; vertical-align: middle; margin-right: 0.375rem; color: #65
   font-weight: 600;
 }
 .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
-.status:is([data-state="In service"], [data-state="Installed"], [data-state="Received"]) { background: #def6eb; color: #106743; }
+.status:is([data-state="In service"], [data-state="Installed"], [data-state="Received"], [data-state="Pass"]) { background: #def6eb; color: #106743; }
 .status:is([data-state="Flagged"], [data-state="Removed"]) { background: #fff1d8; color: #884509; }
 .total { color: var(--muted); font-size: 0.875rem; padding: 1rem var(--pad); }
 
 /* Technician, warehouse and public history */
+.work-entry { margin-top: 1.5rem; }
+.work-entry input + label { margin-top: 1rem; }
+.work-entry > button { margin-top: 1rem; }
+.work-entry + .work-entry { padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.sheet dd, .timeline li { overflow-wrap: anywhere; }
+.status[data-state="Fail"] { background: #fff2ef; color: #9a281c; }
 #service-detail { margin-top: 1.5rem; }
 #service-detail .heading { margin: 0; }
 #service { margin-top: 1.25rem; }
@@ -240,9 +245,9 @@ dd { margin: 0; font-weight: 600; }
 @media (max-width: 48rem) {
   main { padding-block: 1.5rem; }
   .bar .wrap { flex-wrap: wrap; gap: 0; justify-content: space-between; }
-  .bar nav { order: 1; flex-basis: 100%; gap: 1rem; }
+  .bar nav { order: 1; flex-basis: 100%; flex-wrap: wrap; gap: 0 1rem; }
   .bar .brand { min-height: 56px; font-size: 1.125rem; }
-  .bar .api { font-size: 0.8125rem; }
+  .bar nav svg { display: none; }
   .bar nav a { height: auto; }
   .customer { min-height: 44px; }
   h1 { font-size: 1.625rem; }
@@ -269,7 +274,6 @@ dd { margin: 0; font-weight: 600; }
 @media (max-width: 22rem) {
   .bar nav { gap: 0.75rem; }
   .bar nav svg, .hardware, .avatar { display: none; }
-  .api svg { display: none; }
   .views a { font-size: 0.875rem; }
   .status { padding-inline: 8px; }
 }

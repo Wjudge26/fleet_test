@@ -16,6 +16,8 @@ W3. Store each accepted change and its dated history in one PostgreSQL transacti
 
 W3a. Acme sees exactly three dated milestones for the first handoff. A flag publishes "Issue reported". Dispatch publishes "On the way to the warehouse". The first warehouse receipt publishes "Received at the warehouse". Removal without dispatch leaves the first message visible. Neither a replay nor a duplicate adds a fourth entry. Preserve the three original dates, Acme ownership and the privacy checks in W3.
 
+W3b. For [FT-09](TICKETS.md#ft-09-release-a-tested-card-to-acme), the [Warehouse QA lead](DECISIONS.md#005-warehouse-qa-lead-approves-return-dispatch) approves the customer summary, then dispatches to the original owner. Check the latest cooling attempt on the current revision at each step. Reject stale evidence and keep the order open. A successful return adds one dated milestone with the approved summary to W3a. An identical retry preserves its date.
+
 R1. Billy confirmed that any open slot assigned to the original customer qualifies. Given a released Acme G-104 and a free Acme slot in another tower at another site, accept installation and retain customer acme. Reject a Birch slot even if vacant. If two technicians claim the same open slot with different GPUs, exactly one succeeds. The losing GPU keeps its previous placement and history. These are future checks.
 
 U1. In the proposed staff view, type or scan G-104 and press Enter. Display its customer, placement and status. Changing the serial clears the old result. An unknown serial gives a visible error with no mutation. Only a confirmed receipt with a valid bench can open a work order. Check keyboard operation and narrow screens against [the UI plan](UI.md).

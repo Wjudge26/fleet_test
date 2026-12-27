@@ -27,3 +27,15 @@ Staff need to know which positions they can fill. Flagging would advertise an oc
 Physical removal releases the slot under decision 002. If the card waits for pickup, keep "Issue reported" until dispatch. A repeat receipt adds no entry. Acme sees one dated receipt even when the first response is lost. Staff retain the detailed custody trail.
 
 This replaces the short labels on the original map. The customer can distinguish a reported fault from a shipment. The customer sees less detail during staging. Revisit the wording if customers need an explicit pickup delay or another language. Later repair summaries and release criteria remain separate decisions.
+
+## 004. Pass the simulated cooling test at 80°C or below
+
+**Accepted on 2026-12-27 by Billy.** For [FT-08](TICKETS.md#ft-08-record-a-repair-and-test-attempt), staff enter a synthetic temperature in Celsius. PostgreSQL calculates the result. Exactly 80°C passes. A higher value fails. A technician cannot choose the result independently of the reading.
+
+Each repair starts a new revision. Only the latest cooling test on the current revision can count toward release. Keep earlier attempts private and leave the order open. A single temperature makes the exercise repeatable. Revisit the rule before evaluating physical hardware. FT-09 owns approval.
+
+## 005. Warehouse QA lead approves return dispatch
+
+**Approved by Billy on 2026-12-27.** For [FT-09](TICKETS.md#ft-09-release-a-tested-card-to-acme), the simulated Warehouse QA lead (`qa_lead`) reviews the latest cooling test for the current revision. Approval records the order, test attempt, work history version, approver, UTC time and customer text. A new repair or test requires another review. The technician can record work. The QA lead alone can approve and dispatch.
+
+The lead approves "Cooling test passed." and confirms dispatch to the original customer separately. This fixed sentence keeps staff notes off the public timeline. Acme sees the message once on shipment. The transport team holds the GPU until installation and the order stays open. Revisit the fixed wording when the warehouse supports another test type. The demo header simulates roles. Production would require authenticated identities.
