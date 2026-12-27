@@ -1,81 +1,66 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Receiving | Fleet Test</title>
-  <link rel="stylesheet" href="/static/inventory.css">
-</head>
-<body>
-  <main class="handoff">
-    <header>
-      <h1>Receive a GPU</h1>
-      <nav><a href="/">Inventory</a><span>Dallas warehouse</span></nav>
-    </header>
-    <div class="receiving">
-      <section class="sheet">
-        <form action="/receiving" role="search">
-          <label for="serial">GPU serial</label>
+{% extends "layout.html" %}
+{% set role = "staff" %}
+{% block title %}Receiving{% endblock %}
+{% block content %}
+  <header class="heading">
+    <h1>Receive a GPU</h1>
+    <span class="location">{{ icon('pin') }}Dallas warehouse</span>
+  </header>
+  <div class="receiving">
+    <section class="sheet" aria-label="Warehouse scan">
+      {{ scanner('/receiving', serial) }}
+      {% if error %}
+      <p data-match role="alert">{{ error }}</p>
+      {% elif gpu %}
+      {% set last = gpu.events[-1] %}
+      <div data-match>
+        <div class="identity"><h2>{{ gpu.serial }}</h2>{{ status(gpu.status) }}</div>
+        <dl>
+          <dt>Customer</dt><dd>{{ gpu.customer }}</dd>
+          <dt>Sent from</dt><dd>{{ last.site }} / {{ last.tower }} / Slot {{ last.slot }}</dd>
+          <dt>Destination</dt><dd>{{ gpu.destination }}</dd>
+        </dl>
+        {% if gpu.status == 'In transit' %}
+        <form id="service" data-action="receive" data-serial="{{ gpu.serial }}"
+              data-version="{{ gpu.version }}" data-request="{{ request_id }}">
+          <input type="hidden" name="destination" value="{{ gpu.destination }}">
+          <label for="bench">Receiving bench</label>
           <div class="lookup">
-            <input type="search" name="serial" id="serial" value="{{ serial }}" placeholder="Scan or type a serial"
-                   autofocus autocomplete="off" required onfocus="this.select()"
-                   oninput="document.querySelectorAll('[data-match]').forEach(el => el.hidden = true)">
-            <button type="submit" class="secondary">Look up</button>
+            <select id="bench" name="bench" required>
+              <option value="">Select a bench</option>
+              {% for bench in benches %}<option>{{ bench }}</option>{% endfor %}
+            </select>
+            <button type="submit">Receive GPU</button>
           </div>
+          <p role="alert"></p>
         </form>
-        {% if error %}
-        <p data-match role="alert">{{ error }}</p>
-        {% elif gpu %}
-        {% set last = gpu.events[-1] %}
-        <div data-match>
-          <div class="identity"><h2>{{ gpu.serial }}</h2><strong>{{ gpu.status }}</strong></div>
-          <dl>
-            <dt>Customer</dt><dd>{{ gpu.customer }}</dd>
-            <dt>Sent from</dt><dd>{{ last.site }} / {{ last.tower }} / Slot {{ last.slot }}</dd>
-            <dt>Destination</dt><dd>{{ gpu.destination }}</dd>
-          </dl>
-          {% if gpu.status == 'In transit' %}
-          <form id="service" data-action="receive" data-serial="{{ gpu.serial }}"
-                data-version="{{ gpu.version }}" data-request="{{ request_id }}">
-            <input type="hidden" name="destination" value="{{ gpu.destination }}">
-            <label for="bench">Receiving bench</label>
-            <div class="lookup">
-              <select id="bench" name="bench" required>
-                <option value="">Select a bench</option>
-                {% for bench in benches %}<option>{{ bench }}</option>{% endfor %}
-              </select>
-              <button type="submit">Receive GPU</button>
-            </div>
-            <p role="alert"></p>
-          </form>
-          <script src="/static/service.js"></script>
-          {% else %}
-          <div class="notice" role="status">
-            <h2>Work order #{{ last.order_id }}</h2>
-            <p>Received at {{ last.bench }} on {{ last.occurred_at.strftime('%d %b %Y, %H:%M:%S %Z') }}</p>
-          </div>
-          <a href="/receiving">Scan next GPU</a>
-          {% endif %}
+        <script src="/static/service.js"></script>
+        {% else %}
+        <div class="notice" role="status">
+          <h2>Work order #{{ last.order_id }}</h2>
+          <p>Received at {{ last.bench }} on {{ last.occurred_at.strftime('%d %b %Y, %H:%M:%S %Z') }}</p>
         </div>
+        <a href="/receiving">Scan next GPU</a>
         {% endif %}
-      </section>
-      {% if gpu and not error %}
-      <aside class="sheet" data-match>
-        <h2>Recent activity</h2>
-        <ol class="timeline">
-          {% for event in gpu.events | reverse %}
-          <li><strong>{{ event.status }}</strong>{% if event.symptom %} · {{ event.symptom }}{% endif %}
-            <time datetime="{{ event.occurred_at.isoformat() }}">{{ event.occurred_at.strftime('%d %b %Y, %H:%M %Z') }} · {{ event.custodian }}</time>
-          </li>
-          {% endfor %}
-        </ol>
-        <div class="notice">
-          <strong>{{ "Customer update" if last.order_id else "Customer update on receipt" }}</strong>
-          <p>Received at the warehouse</p>
-        </div>
-      </aside>
+      </div>
       {% endif %}
-    </div>
-  </main>
-</body>
-</html>
+    </section>
+    {% if gpu and not error %}
+    <aside class="sheet" data-match>
+      <h2>Recent activity</h2>
+      <ol class="timeline">
+        {% for event in gpu.events | reverse %}
+        <li><strong>{{ event.status }}</strong>{% if event.symptom %} · {{ event.symptom }}{% endif %}
+          <time datetime="{{ event.occurred_at.isoformat() }}">{{ event.occurred_at.strftime('%d %b %Y, %H:%M %Z') }} · {{ event.custodian }}</time>
+        </li>
+        {% endfor %}
+      </ol>
+      <div class="notice">
+        <strong>{{ "Customer update" if last.order_id else "Customer update on receipt" }}</strong>
+        <p>Received at the warehouse</p>
+      </div>
+    </aside>
+    {% endif %}
+  </div>
+
+{% endblock %}

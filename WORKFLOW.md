@@ -53,6 +53,7 @@ Leave the lead in the main chat. The optional project_lead is available for a se
 | [trace-flow](.agents/skills/trace-flow/SKILL.md) | Follow a concrete input from screen to storage and back. |
 | [trace-decision](.agents/skills/trace-decision/SKILL.md) | Recover the reason for a design from repo evidence. |
 | [design-system](.agents/skills/design-system/SKILL.md) | Choose module boundaries, types and API contracts. |
+| [icm-architect](.agents/skills/icm-architect/SKILL.md) | Design a staged workspace or audit an existing one. Try `$icm-architect Map Fleet Test from ticket to demo. Show the proposed layout and stop before editing.` |
 | [design-schema](.agents/skills/design-schema/SKILL.md) | Model physical GPU custody, installation and lifecycle in PostgreSQL before writing migrations. |
 | [prototype](.agents/skills/prototype/SKILL.md) | Test a design uncertainty with a throwaway sample. |
 | [define-done](.agents/skills/define-done/SKILL.md) | Set project-specific completion criteria. |
@@ -129,6 +130,7 @@ The Billy skills and agent definitions are locally written implementations of th
 - [Gradatim](https://github.com/citakilkay/gradatim) for keeping decisions, tasks and release evidence together
 - [pstack](https://github.com/cursor/plugins/tree/main/pstack) for playbook routing, tracing and the original [unslop](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md)
 - [UI Unslop](.agents/skills/ui-unslop/SKILL.md) adapts [Damir Sokolovsky's Unslop](https://github.com/heydamir/unslop/tree/86c7e48a902b3ebab404a79489efdf16ae068773/skills/unslop) for Fleet Test under [CC BY 4.0](.agents/skills/ui-unslop/LICENSE).
+- [ICM Architect](https://github.com/RinDig/icm-architect/tree/8bc2f5610d3843b3ffa31a142effe6b6337fef3c) by Jake Van Clief. The [local copy](.agents/skills/icm-architect/SKILL.md) includes the upstream [MIT license](.agents/skills/icm-architect/LICENSE), templates, references and four optional Python helpers.
 - [Ponytail](https://github.com/DietrichGebert/ponytail) for the original coding skill
 
 Check repo paths using the [Codex skills](https://developers.openai.com/codex/skills/) and [subagent](https://developers.openai.com/codex/subagents/) guides. A fresh chat opened in this repo tests discovery. Confirm role availability before counting a delegated check.

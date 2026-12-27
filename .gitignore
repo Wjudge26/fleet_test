@@ -10,3 +10,6 @@ __pycache__/
 *.log
 dist/
 build/
+!/.agents/skills/build/
+/.agents/skills/build/*
+!/.agents/skills/build/SKILL.md

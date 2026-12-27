@@ -22,4 +22,10 @@ The customer view selects the original customer on the server and exposes only s
 
 ## Next step
 
-When Billy starts the next milestone, read FT-08 and use the open work order. The review question is whether a failed repair test can ever authorize release. Stop here until that work is requested.
+When Billy starts the next milestone, open the [FT-08 change guide](map/effects/CONTEXT.md#ft-08). Verify FT-06 on Trello and agree on the required test. Start from the open work order. The review question is whether a failed repair test can ever authorize release. Stop here until that work is requested.
+
+At the next checkpoint, main and origin/main matched after the merge of PR #2. The repo now includes [ICM Architect](../.agents/skills/icm-architect/SKILL.md). Use `$icm-architect` for a requested workspace audit. Installation left the existing project layout intact. FT-08 remains the next product ticket.
+
+The [system map](map/AGENTS.md) covers the running demo through warehouse receipt and customer history. See the [walkthrough results](map/check.md). The Git ignore exception exposes the existing [build skill](../.agents/skills/build/SKILL.md) for inclusion with these local changes.
+
+The UI refresh shares [navigation and scanning](../app/templates/layout.html) across the inventory and receiving screens. Select a staff serial to open its next action. In the Staff demo menu, choose Acme demo and select G-104 to see the customer timeline. The isolated preview project `fleet-ui-c3d180` received G-104 at B-02. For a fresh scan in the usual demo, follow the [runbook](RUNBOOK.md) to rebuild the app and check the current GPU status first.

@@ -1,0 +1,76 @@
+{% set home = "/acme" if role == "acme" else "/" %}
+{% macro icon(name) -%}
+  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
+       stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="{{ {
+      'inventory': 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+      'truck': 'M2 17V5h12v12H9m-5 0H2m12-9h4l4 5v4h-1m-5 0h-2 M9 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0 M21 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+      'external': 'M10 5H4v15h15v-6M13 4h7v7m0-7L10 14',
+      'user': 'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2',
+      'down': 'm6 9 6 6 6-6',
+      'scan': 'M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 8v8m3-8v8m4-8v8m3-8v8',
+      'search': 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',
+      'reset': 'M3 4v6h6M3 10a9 9 0 1 1 2 8',
+      'slots': 'M3 4h18v6H3z M3 14h18v6H3z M7 7h1m-1 10h1',
+      'gpu': 'M4 6h16v12H4z M8 10h8v4H8z M8 3v3m4-3v3m4-3v3M8 18v3m4-3v3m4-3v3M1 10h3m-3 4h3m16-4h3m-3 4h3',
+      'pin': 'M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+      'back': 'M20 12H4m7-7-7 7 7 7'
+    }[name] }}"/>
+  </svg>
+{%- endmacro %}
+
+{% macro status(value) -%}
+  <span class="status" data-state="{{ value }}">{{ value }}</span>
+{%- endmacro %}
+
+{% macro scanner(target, value) %}
+  <form method="get" action="{{ target }}" role="search">
+    <label class="sr-only" for="serial">GPU serial</label>
+    <div class="lookup">
+      <div class="scanner">
+        {{ icon('scan') }}
+        <input type="search" id="serial" name="serial" value="{{ value }}"
+               placeholder="Scan or type a serial" autocomplete="off" autofocus
+               {% if target == "/receiving" %}required{% endif %}
+               onfocus="this.select()" oninput="document.querySelectorAll('[data-match]').forEach(el => el.hidden = true)">
+      </div>
+      <button type="submit">{{ icon('search') }}Look up</button>
+      <a class="clear" href="{{ target }}">{{ icon('reset') }}Clear</a>
+    </div>
+  </form>
+{% endmacro %}
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | Fleet Test</title>
+  <link rel="stylesheet" href="/static/inventory.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="{{ home }}"><span aria-hidden="true"></span>Fleet Test</a>
+      <nav aria-label="Main">
+        <a href="{{ home }}" {% if request.url.path == home %}aria-current="page"{% endif %}>{{ icon('inventory') }}Inventory</a>
+        {% if role == "staff" %}
+        <a href="/receiving" {% if request.url.path == "/receiving" %}aria-current="page"{% endif %}>{{ icon('truck') }}Receiving</a>
+        <a class="api" href="/openapi.json">API schema {{ icon('external') }}</a>
+        {% endif %}
+      </nav>
+      {% if role == "staff" %}
+      <details>
+        <summary><span class="avatar">{{ icon('user') }}</span>Staff demo {{ icon('down') }}</summary>
+        <a href="/acme">Acme demo</a>
+      </details>
+      {% else %}
+      <span class="customer"><span class="avatar">{{ icon('user') }}</span>Acme demo</span>
+      {% endif %}
+    </div>
+  </header>
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

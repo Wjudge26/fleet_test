@@ -1,21 +1,15 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ gpu.serial }} history | Fleet Test</title>
-  <link rel="stylesheet" href="/static/inventory.css">
-</head>
-<body>
-  <main class="handoff">
-    <header>
+{% extends "layout.html" %}
+{% block title %}{{ gpu.serial }} history{% endblock %}
+{% block content %}
+  <div class="history">
+    <a class="back" href="{{ home }}">{{ icon('back') }}GPU inventory</a>
+    <header class="heading">
       <h1>{{ gpu.serial }} history</h1>
-      <a href="{{ '/acme' if role == 'acme' else '/' }}">GPU inventory</a>
+      {{ status(gpu.status) }}
     </header>
-    <section class="sheet">
-      <h2>{{ role | capitalize }} demo · {{ gpu.status }}</h2>
+    <section class="sheet" aria-label="GPU updates">
       {% if role == "acme" %}
-      <p>{{ {
+      <p class="summary">{{ {
         "Flagged": "A site technician will confirm removal.",
         "Removed": "The GPU is waiting for pickup.",
         "In transit": "The warehouse will confirm arrival.",
@@ -40,6 +34,5 @@
       <p>No updates yet.</p>
       {% endif %}
     </section>
-  </main>
-</body>
-</html>
+  </div>
+{% endblock %}

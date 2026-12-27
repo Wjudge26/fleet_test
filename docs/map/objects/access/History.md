@@ -1,0 +1,48 @@
+---
+type: object
+cluster: access
+universe: live
+entity: app/main.py
+status: verified
+verified: 2026-12-27
+revision: main@d33d212
+description: The history handler builds the customer timeline from approved event fields.
+---
+
+# Customer history
+
+The history handler builds the customer timeline from approved event fields.
+
+## Why this shape
+
+The staff record includes private repair details. The API selects public fields before the page can render them. [app/main.py:136](../../../../app/main.py#L136)
+
+## Shape
+
+- The customer query requires matching serial and owner. It returns serial, status and dated milestones for flag, dispatch and receive in version order. [app/main.py:140](../../../../app/main.py#L140)
+- Both page and API reject edit requests. [app/main.py:160](../../../../app/main.py#L160)
+- Demo roles come from a header. [app/main.py:26](../../../../app/main.py#L26)
+
+## Connected to
+
+- **owns:** The public response field list.
+- **owned-by:** The API builds the projection on demand.
+- **joins:** [GPU](../placement/GPU.md) and [event](../service/Event.md) by serial.
+- **looks-like-but-is-not:** Staff detail includes notes and bench data. [app/main.py:110](../../../../app/main.py#L110)
+
+## If you change this
+
+- **Hits:** Changing the filter affects the history API, [page](../../../../app/templates/history.html) and cross-customer tests.
+- **Does not hit:** A new private event action falls outside the public action list. [app/main.py:146](../../../../app/main.py#L146)
+
+## Surfaces
+
+| Surface | Role |
+|---|---|
+| Customer page | Reads scoped history |
+| Staff handlers | Write the underlying events |
+
+## See
+
+- Source: [app/main.py:140](../../../../app/main.py#L140)
+- [Regression tests](../../../../tests/test_history.py)
