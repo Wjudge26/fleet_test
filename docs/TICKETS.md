@@ -1,6 +1,6 @@
 # Fleet Test backlog
 
-Use the [private Fleet Test board](https://trello.com/b/OeLd7RBF/fleet-test) for live status, checklists and review evidence. These local entries show the initial plan. The board description covers setup and sprint goals.
+Use the [private Fleet Test board](https://trello.com/b/OeLd7RBF/fleet-test) for live status, checklists and review evidence. The status below records the FT-01 through FT-03 verification checkpoint. The board description covers setup and sprint goals.
 
 Billy owns product decisions and implementation. The main chat coordinates changes. A reviewer checks each demo against [the spec](SPEC.md). Use the same FT number in Trello, commits and test evidence. [Worker screen](UI.md) · [System overview](SYSTEM.md)
 
@@ -14,7 +14,7 @@ A milestone names a result to demonstrate. Sprint labels show intended timing. T
 
 ```mermaid
 flowchart TD
-    A["FT-01 Decide vacancy timing"] --> D["FT-04 Flag a fault"]
+    A["FT-01 Approved handoff wording"] --> D["FT-04 Flag a fault"]
     B["FT-02 Serial lookup"] --> D
     C["FT-03 Slot catalog"] --> D
     C --> M["FT-13 Measure inventory speed"]
@@ -37,7 +37,7 @@ Each arrow requires evidence from the preceding card. A card with multiple incom
 
 | Milestone | Work order | Demo |
 |---|---|---|
-| M1 • Locate GPUs | FT-02 and FT-03 can run together. Review FT-01 with Billy at the same time. | Scan G-104, show an empty Acme position and explain exactly when its old slot opens. |
+| M1 • Locate GPUs | FT-01 through FT-03 passed verification. | Scan G-104, show an empty Acme position and explain exactly when its old slot opens. |
 | M2 • Track handoffs | After FT-01, FT-02 and FT-03, complete FT-04, then FT-05, then FT-06. FT-07 follows receipt. | Show one work order after a repeat scan and a private customer timeline. |
 | M3 • Repair and return | FT-07 and FT-08 can overlap after FT-06. Both must pass before FT-09. Then do FT-10 followed by FT-11. | Demonstrate a passing retest and one successful claim on the last Acme slot. |
 | M4 • Prove the demo | FT-12 follows FT-11. FT-13 can begin after FT-03 if capacity permits. | Show restart persistence and a measured query on 10,000 GPUs. Neither result blocks the other. |
@@ -48,9 +48,9 @@ Agree on one writer for each shared file before starting. Separate implementatio
 
 ## Sprint 1
 
-**Goal.** A worker can scan G-104, identify its current slot and show where another Acme card could go. Start with FT-01 to settle the handoff rule before any action can move inventory. FT-02 and FT-03 can proceed independently. Billy owns app/main.py, app/templates/inventory.html and app/static/inventory.css for FT-02. Billy owns app/database.py, SQL and migration checks for FT-03. Integrate changes to the shared inventory query in sequence.
+**Goal.** A worker can scan G-104, identify its current slot and show where another Acme card could go. FT-01 settled the handoff. FT-02 and FT-03 passed integration checks. Billy owns app/main.py, app/templates/inventory.html and app/static/inventory.css for FT-02. Billy owns app/database.py, SQL and migration checks for FT-03. Integrate changes to the shared inventory query in sequence.
 
-Propose a 10-hour budget. Allow one hour for FT-01, two for FT-02, four for FT-03 and three for integration, review and the demo. Reserve FT-01 for product review if the handoff rule stays open. Keep the lookup and slot work moving. Do not start the move endpoints until the decision is recorded.
+The original 10-hour capacity estimate included three hours for integration and review. [RUN.md](RUN.md) records actual evidence. FT-04 is ready for the next sprint. FT-13 is an optional parallel benchmark for Sprint 4.
 
 For review, scan G-104 and an unknown serial, compare the two customers, and upgrade a disposable copy with a saved note. Use the [test commands](RUNBOOK.md) and attach the results. FT-03 includes an API or page read of empty positions so the demo is visible.
 
@@ -68,7 +68,7 @@ For review, scan G-104 and an unknown serial, compare the two customers, and upg
 
 ### FT-01 Prove the first handoff on paper
 
-Sprint 1 · Backlog
+Sprint 1 · Verified
 
 [Open FT-01 in Trello](https://trello.com/c/U0rzbg6G)
 
@@ -76,22 +76,32 @@ Sprint 1 · Backlog
 - Spec: W1, W3
 - Depends on: None
 - Milestone: M1 • Locate GPUs
-- Work order: Review the slot rule with Billy while FT-02 and FT-03 proceed. Record the removal trigger and customer wording before FT-04.
+- Work order: Billy approved the vacancy rule and all three handoff messages. See [decisions 002 and 003](DECISIONS.md).
 - Unblocks: FT-04
-- Blocker: Confirm removal timing and public wording.
+- Blocker: None
 
 #### Outcome
-Billy chooses when Dallas T-07 slot 3 becomes vacant. Use the removal scan as the proposed answer.
+Billy confirmed that Acme's Dallas T-07 slot 3 stays occupied until the technician confirms physical removal. Billy approved the three customer entries below.
 
 #### Check
-Walk G-104 through flag, removal and two receipts. Write down slot occupancy, custodian, job count and what Acme sees after each step.
+Verified paper walkthrough for G-104. All rows retain Acme as the customer. The example counts only work orders for this handoff.
+
+| Event | Acme slot 3 | Custodian | Orders | Acme timeline entry |
+|---|---|---|---|---|
+| Flag a fault | G-104 | Site technician | 0 | Issue reported |
+| Confirm physical removal | Open | Site technician | 0 | No new entry |
+| Confirm dispatch | Open unless reused | Transport team | 0 | On the way to the warehouse |
+| Receive at warehouse | Open unless reused | Warehouse team | 1 | Received at the warehouse |
+| Scan the same receipt again | Unchanged | Warehouse team | 1 | No new entry |
+
+A retry with the original request ID returns the saved result. A second receipt with a fresh ID returns 409. Neither scan changes the slot or creates another order.
 
 #### Preserve
 The original customer stays Acme.
 
 ### FT-02 Find a GPU by scanning its serial
 
-Sprint 1 · Ready
+Sprint 1 · Verified
 
 [Open FT-02 in Trello](https://trello.com/c/7ZoAWN8B)
 
@@ -114,7 +124,7 @@ Preserve the full inventory, customer filters and existing note API.
 
 ### FT-03 List real slots and preserve installed GPUs
 
-Sprint 1 · Ready
+Sprint 1 · Verified
 
 [Open FT-03 in Trello](https://trello.com/c/2nPhtHWT)
 
@@ -137,7 +147,7 @@ Keep both customers’ Dallas T-07 slot 3 records distinct.
 
 ### FT-04 Flag G-104 without freeing its slot
 
-Sprint 2 · Backlog
+Sprint 2 · Ready
 
 [Open FT-04 in Trello](https://trello.com/c/UUPtNRnZ)
 
@@ -145,15 +155,15 @@ Sprint 2 · Backlog
 - Spec: W1, W3
 - Depends on: FT-01, FT-02, FT-03
 - Milestone: M2 • Track handoffs
-- Work order: Wait for all three foundations. Then implement flagging before removal. FT-13 can measure inventory separately.
+- Work order: All three prerequisites passed verification. Then implement flagging before removal. FT-13 can measure inventory separately.
 - Unblocks: FT-05
-- Blocker: Verify FT-01, FT-02, FT-03.
+- Blocker: None
 
 #### Outcome
 Add the flag action to the staff detail screen. Save the symptom and dated event.
 
 #### Check
-Flag G-104 and reload. Its slot stays occupied. A second flag conflicts. A failed event write rolls back the flag.
+Flag G-104 and reload. The public milestone is "Issue reported". Its slot stays occupied. A second flag conflicts. A failed event write rolls back the flag.
 
 #### Preserve
 Keep the note and original customer intact.
@@ -173,7 +183,7 @@ Sprint 2 · Backlog
 - Blocker: Verify FT-04.
 
 #### Outcome
-Confirm source serial and slot, destination and responsible team. Show the GPU in transit.
+Confirm the serial and source slot. Free the slot at physical removal. Publish "On the way to the warehouse" at dispatch.
 
 #### Check
 Remove G-104. Verify the slot is free once and the actor and prior placement are in history. Reject a stale scan.
@@ -196,7 +206,7 @@ Sprint 2 · Backlog
 - Blocker: Verify FT-05.
 
 #### Outcome
-Add receiving lookup, bench selection and the receipt transaction shown in the mockup.
+Record the bench and first receipt, then publish "Received at the warehouse" once.
 
 #### Check
 Receive at B-02. Replay the same request after a timeout. A different duplicate returns 409. Confirm one order and one receipt event. Reject a mismatched serial.
@@ -214,12 +224,12 @@ Sprint 2 · Backlog
 - Spec: W3, U1
 - Depends on: FT-06
 - Milestone: M2 • Track handoffs
-- Work order: Work alongside FT-08 once receipt is verified and wording approved. Own the public timeline. Agree on shared event fields and coordinate app/main.py edits.
+- Work order: Work alongside FT-08 once receipt is verified. Own the public timeline. Agree on shared event fields and coordinate app/main.py edits.
 - Unblocks: FT-09
-- Blocker: Verify FT-06. Approve the exact public milestone text.
+- Blocker: Verify FT-06.
 
 #### Outcome
-Show approved milestones on a read-only customer timeline. Project public fields on the server.
+Show the three dated messages from [decision 003](DECISIONS.md) on a read-only customer timeline. Project public fields on the server.
 
 #### Check
 Compare staff and Acme after receipt. Verify G-106 returns 404, edits return 403 and no internal text appears in HTML or JSON.
@@ -344,7 +354,7 @@ Keep the original note test and split disposable data from demo data.
 
 ### FT-13 Measure inventory lookup at larger volume
 
-Sprint 4 · Backlog
+Sprint 4 · Ready
 
 [Open FT-13 in Trello](https://trello.com/c/5GZsa4v5)
 
@@ -354,7 +364,7 @@ Sprint 4 · Backlog
 - Milestone: M4 • Prove the demo
 - Work order: After FT-03, this can run alongside the handoff, repair or demo work if capacity allows. Reserve the scoped query edits and use an isolated database. No lifecycle ticket waits on this benchmark.
 - Unblocks: None
-- Blocker: Verify FT-03.
+- Blocker: None
 
 #### Outcome
 Generate synthetic rows only in the disposable database. Measure a bounded customer inventory page.

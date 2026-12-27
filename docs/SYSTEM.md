@@ -18,6 +18,6 @@ flowchart TD
 
 ## What one scan does
 
-The warehouse worker scans G-104, checks Acme and bench B-02, and selects **Receive GPU**. The server checks the card is in transit. One database transaction records receipt, work order WO-218 and a public milestone. Acme sees "Received at warehouse" on refresh. The bench and private diagnosis stay internal. A second scan cannot open another order.
+The warehouse worker scans G-104, checks Acme and bench B-02, and selects **Receive GPU**. The server checks the card is in transit. One database transaction records receipt, work order WO-218 and a public milestone. Acme sees "Received at the warehouse" on refresh. The bench and private diagnosis stay internal. A second scan cannot open another order.
 
 These are proposed interfaces. See the [screen plan](UI.md), [PostgreSQL relationships](ARCHITECTURE.md) and [backlog](TICKETS.md).

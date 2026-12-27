@@ -12,15 +12,19 @@ def connect():
 
 def setup():
     with connect() as db:
-        db.execute("CREATE TABLE IF NOT EXISTS migrations (filename text PRIMARY KEY)")
-        for path in sorted((SQL_DIR / "migrations").glob("*.sql")):
-            applied = db.execute(
-                "SELECT 1 FROM migrations WHERE filename = %s", (path.name,)
-            ).fetchone()
-            if not applied:
-                db.execute(path.read_text(encoding="utf-8"))
-                db.execute("INSERT INTO migrations VALUES (%s)", (path.name,))
-        db.execute((SQL_DIR / "seed.sql").read_text(encoding="utf-8"))
+        initialize(db)
+
+
+def initialize(db):
+    db.execute("CREATE TABLE IF NOT EXISTS migrations (filename text PRIMARY KEY)")
+    for path in sorted((SQL_DIR / "migrations").glob("*.sql")):
+        applied = db.execute(
+            "SELECT 1 FROM migrations WHERE filename = %s", (path.name,)
+        ).fetchone()
+        if not applied:
+            db.execute(path.read_text(encoding="utf-8"))
+            db.execute("INSERT INTO migrations VALUES (%s)", (path.name,))
+    db.execute((SQL_DIR / "seed.sql").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

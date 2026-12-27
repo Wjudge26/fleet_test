@@ -113,14 +113,15 @@
 <text x="1186" y="999" class="head">Wrong or taken slot</text>
 <text x="1186" y="1031" class="detail muted">Reject the move. Try again.</text>
 <rect x="54" y="1080" width="1492" height="123" rx="15" fill="#14374a" stroke="none" stroke-width="1.5"/>
-<text x="78" y="1113" class="label" style="fill:#89e2d0">CUSTOMER TIMELINE    /    ACME ONLY</text>
-<text x="78" y="1152" class="head white">Issue flagged</text>
-<path d="M269 1143h33" stroke="#8eddd0" stroke-width="2"/><path d="M294 1136l8 7-8 7" stroke="#8eddd0" stroke-width="2" fill="none"/><text x="326" y="1152" class="head white">In transit</text>
-<path d="M517 1143h33" stroke="#8eddd0" stroke-width="2"/><path d="M542 1136l8 7-8 7" stroke="#8eddd0" stroke-width="2" fill="none"/><text x="574" y="1152" class="head white">Received</text>
-<path d="M765 1143h33" stroke="#8eddd0" stroke-width="2"/><path d="M790 1136l8 7-8 7" stroke="#8eddd0" stroke-width="2" fill="none"/><text x="822" y="1152" class="head white">Under repair</text>
-<path d="M1013 1143h33" stroke="#8eddd0" stroke-width="2"/><path d="M1038 1136l8 7-8 7" stroke="#8eddd0" stroke-width="2" fill="none"/><text x="1070" y="1152" class="head white">Test passed</text>
-<path d="M1261 1143h33" stroke="#8eddd0" stroke-width="2"/><path d="M1286 1136l8 7-8 7" stroke="#8eddd0" stroke-width="2" fill="none"/><text x="1318" y="1152" class="head white">Reinstalled</text>
-<text x="78" y="1185" class="detail" style="fill:#d2e4ed">Publish dated milestones and a repair summary. Keep internal notes, raw tests and other customers’ GPUs private.</text>
+<text x="78" y="1113" class="label" style="fill:#89e2d0">FIRST HANDOFF    /    ACME ONLY</text>
+<g class="head" style="font-size:23px">
+<text x="78" y="1153" class="white">Issue reported</text>
+<path d="M270 1145h53" stroke="#8eddd0" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="349" y="1153" class="white">On the way to the warehouse</text>
+<path d="M705 1145h53" stroke="#8eddd0" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="785" y="1153" class="white">Received at the warehouse</text>
+</g>
+<text x="78" y="1185" class="detail" style="fill:#d2e4ed">Show each update once with its date. Keep staff notes and raw tests private.</text>
 <text x="54" y="1251" class="label" style="fill:#39586f">LATER    /    OPERATIONS AND MACHINE LEARNING</text>
 <text x="54" y="1294" class="head">Use the event history</text>
 <text x="54" y="1329" class="detail muted">Measure wait times and repeat repairs.</text>

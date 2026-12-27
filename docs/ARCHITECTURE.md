@@ -2,7 +2,9 @@
 
 See [the system diagram](SYSTEM.md) for the roles and [the warehouse screen](UI.md) for an example.
 
-The staff page lists cards by serial. The API looks up one serial and accepts a staff note. G-104 has one row in `gpus`. Its primary key is the serial. Its customer key references `customers`. The site, tower and slot on that row describe current placement. A unique constraint on customer, site, tower and slot prevents two occupants. PostgreSQL rejects a second claim even if two requests overlap.
+The inventory page accepts a serial scan with Enter. The exact serial wins over an uppercase fallback. The server limits results to the simulated role. Lookup reads placement without moving the GPU.
+
+Migration 002 backfills sites, towers and slots. Each installed GPU references one slot. A unique constraint on `gpus.slot_id` prevents a second occupant. The customer and slot must match the same catalog row. The `gpu_inventory` view keeps the original placement fields for inventory and API reads. The Open slots page lists catalog positions without an occupant. The JSON endpoint `GET /api/slots?available=true` requires a demo role header.
 
 The API uses a simulated role header. Staff can edit the note in one transaction. A retry replaces it with the same value. Acme reads use a fixed customer key in the query and omit the note. The local role switch offers no real authentication.
 
@@ -58,6 +60,6 @@ For Acme reads, first restrict GPUs by the actor's customer ID. Join events thro
 
 ### Migration and proof
 
-Add a new numbered migration when the workflow is approved. Backfill sites, towers and occupied slots from existing rows. Explicitly seed empty positions and another Acme site. Preserve G-104's staff note. Verify both customer rows at Dallas T-07 slot 3 stay distinct. Compare the original placements and counts before removing the old placement columns. Change startup seed SQL, API reads, page queries and fixtures in the same release. Exercise both a fresh database and an upgrade with a saved note on disposable copies.
+The placement tests run startup twice on a fresh schema and on an upgrade with saved notes. They compare every original GPU row with the upgraded inventory view, reject duplicate and foreign slot claims and exercise a reseed after replacement. Until removal rules are settled, all GPUs require a slot. A future migration must support off-site custody before removal can be recorded.
 
 Run two independent connections against the same destination and assert one occupant, one install event and one closed job. Also test a double scan with the same key, a fresh duplicate receipt, an outdated version and a failed event insert. These checks are planned. The existing setup test covers inventory, note persistence and simulated customer access.

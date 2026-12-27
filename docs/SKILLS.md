@@ -1,4 +1,26 @@
-# Skill trial for the workflow review
+# Fleet Test skill evidence
+
+## FT-01 through FT-03
+
+These are the skills recorded in [RUN.md](RUN.md) for the three tickets and their shared checks. The status update used the Trello connector. The architect worked on the earlier setup.
+
+| Skill | Used for | Who |
+|---|---|---|
+| `record-decision` | Saved the physical removal rule and the three approved messages with their rationale. | Lead, FT-01 |
+| `revise-plan` | Updated the product requirements, spec and worked example after Billy's decisions. | Lead, FT-01 |
+| `unslop` | Edited the customer messages, evidence and handoff for clarity. | Lead, FT-01 and integration |
+| `swarm` | Split lookup and placement work, coordinated shared files and collected independent reports. | Lead and builder, FT-02 and FT-03 |
+| `build` | Implemented the serial lookup and placement catalog with focused tests. | Builder on FT-02 and lead on FT-03 |
+| `ponytail` | Reused the inventory screen, scoped queries and migration runner. | Builder and lead |
+| `verify` | Checked scoped reads, saved notes, upgrade behavior, restart and the keyboard demo. | Lead and test engineer |
+| `find-edge-cases` | Tried a mixed-case serial, a duplicate occupant and another customer's slot on disposable data. | Test engineer |
+| `review-code` | Inspected the integrated diff, placement constraints, seed retries and serial matching. | Code reviewer |
+| `fix-bug` | Reproduced the mixed-case failure, corrected exact-match precedence and reran the regression checks. | Lead |
+| `handoff` | Saved the demo, modified paths, test evidence and the next dependency. | Lead |
+
+The earlier backlog work used `create-tickets` and `plan-sprint` for all 17 cards. Both also helped reconcile the board after approval. The approval and board update ran inline. The builder, test engineer and code reviewer ran once each during the implementation sprint. The current demo supports lookup and placement. The first handoff was checked on paper.
+
+## Earlier planning records
 
 ## System image, worker screen and backlog
 
@@ -47,4 +69,4 @@ Use this list to mark which instructions the main chat exercised for this planni
 
 The main chat consulted imagegen's diagram guidance and authored the SVG locally. Chrome rendered the PNG. No image generation model ran. Ponytail full guided the size of the solution. This milestone involved no app coding.
 
-The architect ran during initial setup. The main chat completed the plan inline. Builder, test_engineer and code_reviewer have not run. The main chat read plan-sprint to check its prerequisites. Sprint planning and ticket creation are pending product review. No automated skill evaluation ran.
+The architect ran during initial setup. The main chat completed the plan inline. Builder, test_engineer and code_reviewer later ran during Sprint 1. The main chat read plan-sprint to check its prerequisites. See the later ticket and milestone entries in RUN.md for the completed backlog. No automated skill evaluation ran.

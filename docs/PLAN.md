@@ -8,13 +8,13 @@
 
 Today the staff page lists G-104 and G-106. FastAPI reads one card and lets staff save an internal note in PostgreSQL. The simulated Acme role sees its own installation details. The app runs locally on [port 8001](http://127.0.0.1:8001/). [Run evidence](RUN.md) covers that setup.
 
-Billy confirmed one rule for the future workflow. The same serial returns to the original customer and can use **any open slot assigned to that customer**. Acme can use another tower or site. Birch can never take G-104. The example destination below is proposed synthetic data. All workflow details below are recommendations for review.
+Billy confirmed the placement rules for the future workflow. The same serial returns to the original customer and can use **any open slot assigned to that customer**. Acme can use another tower or site. Birch can never take G-104. The example destination below is proposed synthetic data. A fault flag keeps the slot occupied until a technician confirms physical removal. Billy approved the three [handoff messages](DECISIONS.md) for flag, dispatch and receipt. Other workflow steps remain proposals.
 
 ## The first story to demonstrate
 
 Acme reports a cooling issue on G-104. A site technician sees it in Dallas T-07 slot 3. The technician flags the card and later scans it out. Someone else fills slot 3. The warehouse scans G-104 twice. Only one work order opens. The first cooling test fails. The worker replaces the fan, records a passing test and releases the card. A technician tries a Birch slot and sees a conflict. They choose Acme's open Austin T-12 slot 5 and refresh. Acme sees "Fan replaced. Cooling test passed." Staff can explain every handoff.
 
-The biggest risk is a mismatch between the physical handoff and the database. If flagging a card frees a slot, the system can send someone to an occupied slot. If receipt frees it, the site loses capacity during transit. I recommend freeing it when a technician confirms physical removal. Track the person or team responsible until the next scan.
+The biggest risk is a mismatch between the physical handoff and the database. If flagging a card frees a slot, the system can send someone to an occupied slot. If receipt frees it, the site loses capacity during transit. Billy chose confirmed physical removal in [decision 002](DECISIONS.md). Track the person or team responsible until the next scan.
 
 ## What each person opens
 

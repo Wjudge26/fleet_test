@@ -28,26 +28,55 @@ class Note(BaseModel):
 
 
 @app.get("/")
-def inventory(request: Request, role: Role = "staff"):
+def inventory(request: Request, role: Role = "staff", serial: str | None = None, available: bool = False):
+    if serial is not None:
+        serial = serial.strip()
+    vacancies = available and serial is None
+    cards = slots(role, available=True) if vacancies else inventory_rows(role, serial)
+    return templates.TemplateResponse(request, "inventory.html", {
+        "cards": cards, "role": role, "serial": serial or "", "lookup": serial is not None, "vacancies": vacancies,
+    })
+
+
+def inventory_rows(role, serial):
     with connect() as db:
-        cards = db.execute(
+        # Prefer the exact scanned serial when a differently cased GPU also exists.
+        return db.execute(
             """SELECT serial, customers.name AS customer, site, tower, slot, status
-               FROM gpus JOIN customers ON customer_id = customers.id
-               WHERE %s = 'staff' OR customer_id = %s
-               ORDER BY serial""",
-            (role, role),
+               FROM gpu_inventory JOIN customers ON customer_id = customers.id
+               WHERE (%(role)s = 'staff' OR customer_id = %(role)s)
+                 AND (%(serial)s::text IS NULL OR serial IN (%(serial)s, upper(%(serial)s)))
+               ORDER BY (serial = %(serial)s) DESC, serial
+               LIMIT %(limit)s""",
+            {"role": role, "serial": serial, "limit": 1 if serial is not None else None},
         ).fetchall()
-    return templates.TemplateResponse(request, "inventory.html", {"cards": cards, "role": role})
+
+
+@app.get("/api/slots")
+def slots(role: Role, available: bool = False):
+    with connect() as db:
+        return db.execute(
+            """SELECT s.slot_id, s.customer_id, c.name AS customer, s.site, s.tower, s.slot, g.serial
+               FROM slots s LEFT JOIN gpus g USING (customer_id, slot_id)
+               JOIN customers c ON c.id = s.customer_id
+               WHERE (%s = 'staff' OR s.customer_id = %s)
+                 AND (NOT %s OR g.serial IS NULL)
+               ORDER BY s.customer_id, s.site, s.tower, s.slot""",
+            (role, role, available),
+        ).fetchall()
 
 
 @app.get("/api/gpus/{serial}")
 def get_gpu(serial: str, role: Role):
     with connect() as db:
         if role == "staff":
-            gpu = db.execute("SELECT * FROM gpus WHERE serial = %s", (serial,)).fetchone()
+            gpu = db.execute(
+                """SELECT serial, customer_id, site, tower, slot, status, internal_note
+                   FROM gpu_inventory WHERE serial = %s""", (serial,)
+            ).fetchone()
         else:
             gpu = db.execute(
-                """SELECT serial, site, tower, slot, status FROM gpus
+                """SELECT serial, site, tower, slot, status FROM gpu_inventory
                    WHERE serial = %s AND customer_id = %s""",
                 (serial, role),
             ).fetchone()

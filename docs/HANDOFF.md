@@ -1,25 +1,36 @@
-# Interview project checkpoint
+# Milestone 2 handoff
 
-Billy requires a local PostgreSQL demo for an interview. The workflow in [PROJECT.md](../PROJECT.md) is a proposal. Scope and business rules are open.
+**Paused before FT-04.** Billy is moving this work to a new main chat in the same Fleet Test checkout. The [Trello board](https://trello.com/b/OeLd7RBF/fleet-test) holds the approved tickets, task checklists and live progress. Use the existing cards [FT-04](https://trello.com/c/UUPtNRnZ) · [FT-05](https://trello.com/c/fa9EM3oL) · [FT-06](https://trello.com/c/JGeNEY74) · [FT-07](https://trello.com/c/CQlnw3wI). See [the local backlog](TICKETS.md) for the dependency diagram. Start with FT-04 when Billy requests implementation.
 
-Billy wants staff to see each GPU's customer, location and status. He wants warehouse workers and customers to use the same inventory system. The proposed demo follows one serial through refurbishment and reinstallation.
+## Resume in a fresh chat
 
-The proposed customer view shows dated milestones and a repair summary. Staff keep internal notes and raw test results private.
+Use the main chat as the feature lead. The optional project_lead profile can only plan and cannot delegate. Start with `$resume`. Read [AGENTS.md](../AGENTS.md), [PROJECT.md](../PROJECT.md) and the latest [run evidence](RUN.md). Compare `git status -sb -uall` and `git log -1 --oneline` with this checkpoint before editing. Read the actual Trello acceptance criteria when Billy authorizes Trello access. A stale local status needs reconciliation.
 
-The architect created the setup in [SPEC.md](SPEC.md) for S1 and S2. Local untracked files include app/, db/, tests/, Dockerfile, compose.yaml, requirements.txt, .env.example, ignore files and docs/. Git ignores .env. Billy approved setup downloads. Both services are running. Use `docker compose up -d --wait` after stopping them. Syda uses port 8000, so this checkout uses 8001.
+At handoff, main is one commit ahead of origin/main at `b64bfc6`. **The Sprint 1 changes are uncommitted.** Open the same local folder to keep them. A branch or worktree created from HEAD alone lacks the inventory upgrade. For an isolated worktree, first save the intended work in a reviewed local commit. Leave the unrelated editor settings and private .env out. Preserve any newer work.
 
-Open [inventory](http://127.0.0.1:8001/) and follow [the staff note example](RUNBOOK.md#check-a-staff-note). The main chat ran `docker compose run --build --rm tests` successfully and stopped test-db. A live staff note survived `docker compose restart app db`. Acme could neither edit the note nor read Birch's card. [RUN.md](RUN.md) records the results.
+- Modified code and seed files: `app/database.py`, `app/main.py`, `app/static/inventory.css`, `app/templates/inventory.html`, `db/seed.sql`.
+- Untracked sprint files: `db/migrations/002_slots.sql`, `tests/test_lookup.py` and `tests/test_placement.py`. Include all three in any checkpoint.
+- Modified project docs: ARCHITECTURE, DECISIONS, HANDOFF, PLAN, PRD, RUN, RUNBOOK, SKILLS, SPEC, SYSTEM and TICKETS under docs/, plus the WORKFLOWS.svg and WORKFLOWS.png map.
 
-Billy can explain the demo in one sentence. "The API checks the simulated role, scopes the database query to the customer and leaves internal notes out of the customer response." Anyone can simulate staff locally. Review question for later work: Does every new endpoint enforce the same customer boundary?
+## What carries forward
 
-## Workflow review
+FT-01, FT-02 and FT-03 are Verified. FT-01 was a paper example. Serial lookup and the slot catalog run locally. FT-04 is Ready. FT-05 through FT-07 await their predecessors. FT-13 is a separate performance benchmark outside M2. Keep repair, installation and ML outside this handoff.
 
-Billy confirmed that the same GPU can return to any open slot for its original customer. See [decision 001](DECISIONS.md) and R1 in [SPEC.md](SPEC.md). The [workflow map](WORKFLOWS.png), [plan](PLAN.md) and [database proposal](ARCHITECTURE.md) are ready for discussion. This milestone changed docs only. The application still represents installed cards and notes.
+- [Decisions 001 through 003](DECISIONS.md) and [W1, W3 and W3a](SPEC.md) govern the handoff. The same GPU belongs to its original customer across sites. Flagging keeps its slot occupied. Confirmed physical removal frees it. Dispatch publishes the transit message.
+- Publish "Issue reported", "On the way to the warehouse" and "Received at the warehouse" once each with dates. Staff notes stay private. A receipt replay must keep the original order and dates. See the [walkthrough](TICKETS.md#ft-01-prove-the-first-handoff-on-paper).
+- [Migration 002](../db/migrations/002_slots.sql) requires every installed card to have a slot. The inventory view uses an inner join. When FT-05 comes up, check that a removed card can still be found and retains its history. Keep migration 002 intact.
+- The previous trial used all four delegated assignments once. Billy can authorize a new budget in the new chat. Otherwise work inline. Keep one writer per shared file. Keep the run log and handoff with the lead. Save actual timings and available token figures. Token figures were unavailable in the previous run.
 
-## Board preparation
+## Local verification and demo
 
-Use the [milestone map](TICKETS.md#milestones-and-parallel-work) and the Trello **Parallel path** filter to find independent work. Start FT-02 and FT-03 together if two people are available. Coordinate the inventory query, template and shared tests before merging. FT-04 requires evidence for FT-01, FT-02 and FT-03. FT-13 can branch off after FT-03. The updated create-tickets skill adds milestone, work order and reverse links to future cards.
+At handoff, `docker compose ps --all` showed the app running on 127.0.0.1:8001 and PostgreSQL healthy. The disposable test database was stopped. Check `docker compose port app 8000` on resume. [RUNBOOK.md](RUNBOOK.md) covers startup, role examples and test isolation.
 
-The [system view](SYSTEM.md) includes Mermaid and an image. The [receiving mockup](UI.md) shows the proposed scan of G-104 at B-02. [The backlog](TICKETS.md) contains 17 cards. FT-02 and FT-03 are ready. FT-01 asks Billy to settle vacancy timing. We recommend physical removal. Sprint 1 assumes ten hours including review. Review that budget before committing dates.
+The combined `docker compose run --build --rm tests` passed all five cases. A later `docker compose run --rm --pull never tests` matched all ten app, SQL and test inputs and passed five cases with one dependency warning. Chrome passed keyboard and phone-width checks. The placement and staff note survived `docker compose restart app db`. A physical scanner remains untested. Demo identities are simulated. Use only disposable PostgreSQL for destructive checks.
 
-Billy supplied the private [Fleet Test board](https://trello.com/b/OeLd7RBF/fleet-test). Use Trello for live status. The board description covers local setup and the demo. Use [FT-02](https://trello.com/c/7ZoAWN8B) to begin serial lookup. Billy can also review FT-01 before the first move. The architect ran once during setup. Builder, test_engineer and code_reviewer remain available. See [skill evidence](SKILLS.md).
+1. Open [inventory](http://127.0.0.1:8001/). Type G-104 and press Enter. Show Acme in Dallas, T-07, slot 3. Type an unknown serial. The old result disappears and Enter shows the error. Scan G-106 to try again.
+2. Select Clear and then [Open slots](http://127.0.0.1:8001/?available=true). Show the vacant Acme position in Austin, T-12, slot 5. Use [the customer example](RUNBOOK.md#demo-serial-lookup-and-vacancies) to compare Acme with staff.
+3. Explain the database rule aloud. "We keep an inventory of real slots. Each GPU references a slot for its original customer, and PostgreSQL allows one occupant. A vacancy is a catalog position with no occupant."
+
+## First action
+
+Ask the new lead to show the FT-04 acceptance example before editing. After a flag, G-104 still occupies slot 3 and the first milestone is "Issue reported". An independent reviewer should check one question. If saving the event fails, does the flag roll back while placement, ownership and the staff note stay intact?

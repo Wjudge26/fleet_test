@@ -1,9 +1,25 @@
 body { margin: 0; background: #f2f5f8; color: #152c40; font: 1rem system-ui, sans-serif; }
 main { max-width: 64rem; margin: 6vh auto; padding: 0 1rem; }
 header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
+nav { display: flex; gap: 1rem; }
 a { color: #005a75; }
+form { margin: 1rem 0 1.5rem; }
+label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+.lookup { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+input, button { font: inherit; padding: 0.7rem; border-radius: 0.4rem; }
+input { width: min(22rem, 100%); border: 1px solid #64788a; }
+button { border: 0; background: #005a75; color: white; cursor: pointer; }
+:focus-visible { outline: 3px solid #1265bb; outline-offset: 3px; }
+[role="alert"] { color: #9f2718; }
 .inventory { overflow-x: auto; margin-top: 1rem; }
 table { width: 100%; border-collapse: collapse; background: white; text-align: left; }
 caption { background: #15374b; color: white; text-align: left; }
 th, td, caption { padding: 1rem; border-bottom: 1px solid #d5dee7; white-space: nowrap; }
 thead { color: #3f596c; font-size: 0.9rem; }
+@media (max-width: 44rem) {
+  input { width: 100%; }
+  thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  tbody tr { display: grid; border-bottom: 2px solid #a3b6c5; }
+  tbody th, td { display: grid; grid-template-columns: 6rem 1fr; padding: 0.55rem 1rem; white-space: normal; overflow-wrap: anywhere; }
+  [data-label]::before { content: attr(data-label); font-weight: 600; color: #3f596c; }
+}

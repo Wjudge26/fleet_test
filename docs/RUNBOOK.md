@@ -17,6 +17,17 @@ The first build downloads missing base images and packages from Docker Hub and P
 
 Open the address printed by `docker compose port app 8000`. Billy's checkout uses [port 8001](http://127.0.0.1:8001/) because Syda uses 8000. Fresh checkouts default to 8000. The app applies numbered SQL files in filename order and loads synthetic rows on startup. Repeat the setup with `docker compose exec app python -m app.database`. Add new migrations as new files and rebuild the image after edits.
 
+## Demo serial lookup and vacancies
+
+Open the inventory and type `G-104`, then press Enter. Acme's GPU is in Dallas, T-07, slot 3. Type an unknown serial and confirm the previous result disappears. Press Enter to see the error. Scan G-104 again or select Clear to restore the list. Choose Open slots to see the empty positions. The Acme demo has Dallas T-07 slot 4 and Austin T-12 slot 5.
+
+```powershell
+$address = docker compose port app 8000
+Invoke-RestMethod "http://$address/api/slots?available=true" -Headers @{'X-Demo-Role'='acme'}
+```
+
+The page defaults to simulated staff. The API requires the demo header. A scan only reads inventory. Staff can still edit a note as shown below.
+
 ## Check a staff note
 
 Use the synthetic demo only. Anyone on this computer can simulate staff. The command replaces G-104's internal note.
