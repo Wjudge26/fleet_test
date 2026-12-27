@@ -11,7 +11,7 @@
     <header>
       <h1>GPU inventory</h1>
       <nav>
-        {% if vacancies %}<a href="/">Installed GPUs</a>{% else %}<a href="/?available=true">Open slots</a>{% endif %}
+        {% if vacancies %}<a href="/">All GPUs</a>{% else %}<a href="/?available=true">Open slots</a>{% endif %}
         <a href="/openapi.json">API schema</a>
       </nav>
     </header>
@@ -20,7 +20,7 @@
       <div class="lookup">
         <input type="search" id="serial" name="serial" value="{{ serial }}"
                placeholder="Scan or type a serial" autocomplete="off" autofocus
-               onfocus="this.select()" oninput="document.getElementById('results').hidden = true">
+               onfocus="this.select()" oninput="document.getElementById('results').hidden = true; document.getElementById('service-detail')?.setAttribute('hidden', '')">
         <button type="submit">Look up</button>
         <a href="/">Clear</a>
       </div>
@@ -45,9 +45,9 @@
           <tr>
             {% if not vacancies %}<th scope="row" data-label="Serial">{{ card.serial }}</th>{% endif %}
             <td data-label="Customer">{{ card.customer }}</td>
-            <td data-label="Site">{{ card.site }}</td>
-            <td data-label="Tower">{{ card.tower }}</td>
-            <td data-label="Slot">{{ card.slot }}</td>
+            <td data-label="Site">{{ card.site or "Off tower" }}</td>
+            <td data-label="Tower">{{ card.tower or "N/A" }}</td>
+            <td data-label="Slot">{{ card.slot or "N/A" }}</td>
             {% if not vacancies %}<td data-label="Status">{{ card.status }}</td>{% endif %}
           </tr>
           {% endfor %}
@@ -55,6 +55,37 @@
       </table>
       {% endif %}
     </div>
+    {% if detail %}
+    <section id="service-detail" aria-label="Site service">
+      <p>Responsible team: {{ detail.custodian }}{% if detail.destination %} · Destination: {{ detail.destination }}{% endif %}</p>
+      {% for event in detail.events %}
+      <p>{{ event.occurred_at }} · {{ event.actor }} · {{ event.status }} · {{ event.custodian }}
+        · {{ event.site }} {{ event.tower }} slot {{ event.slot }}
+        {% if event.destination %} to {{ event.destination }}{% endif %}
+        {% if event.symptom %} · {{ event.symptom }}{% endif %}
+        {% if event.milestone %} · {{ event.milestone }}{% endif %}</p>
+      {% endfor %}
+      {% set action = {"In service": "flag", "Installed": "flag", "Flagged": "remove", "Removed": "dispatch"}.get(detail.status) %}
+      {% if action %}
+      <form id="service" data-action="{{ action }}" data-serial="{{ detail.serial }}" data-version="{{ detail.version }}"
+            data-request="{{ request_id }}">
+        {% if action == "flag" %}
+        <label for="symptom">Symptom</label>
+        <input id="symptom" name="symptom" maxlength="500" required>
+        <button type="submit">Flag GPU</button>
+        {% else %}
+        {% set source = detail if action == "remove" else detail.events[-1] %}
+        <input type="hidden" name="source_slot_id" value="{{ detail.slot_id or source.source_slot_id }}">
+        <input type="hidden" name="destination" value="{{ detail.destination or 'Dallas warehouse' }}">
+        <p>{{ detail.serial }} from {{ source.site }} {{ source.tower }} slot {{ source.slot }} to Dallas warehouse</p>
+        <button type="submit">{{ "Confirm physical removal" if action == "remove" else "Confirm dispatch" }}</button>
+        {% endif %}
+        <p role="alert"></p>
+      </form>
+      {% endif %}
+    </section>
+    <script src="/static/service.js"></script>
+    {% endif %}
   </main>
 </body>
 </html>
