@@ -36,11 +36,11 @@ Keep one FastAPI app and one PostgreSQL database. Use a shared Python function f
 | test_runs | Use order ID and attempt number as the key. Save repair revision, result, test type, time and technician. | Keep previous attempts. A pass for an old revision cannot release a newly repaired card. |
 | request receipts | Store actor ID, request ID, operation, serial, normalized inputs and successful response. | Unique actor and request ID. Check permission before replay. Reject reuse with different inputs. Keep receipts separate from the public timeline. |
 
-### Proposed receipt contract for FT-06
+### Receipt contract for FT-06
 
 The [receiving page](UI.md) uses the existing FastAPI app and its HTML templates. A separate frontend service would add a second build and duplicate the request types for one form. Keep a single application while the staff and customer screens use the same release cycle.
 
-The browser looks up G-104 with GET /api/gpus/G-104. It sends POST /api/gpus/G-104/receive with bench B-02, expected version 4 and a unique request ID. FastAPI checks the actor and validates the bench. The database transaction locks the GPU, checks the expected version and in-transit status, opens a job, saves custody and appends receipt history. It also saves the response for replay. Return 201 with the job ID, received time and new version 5 after commit. The page shows the new job number.
+The receiving form reads the current version from the dispatched GPU. The seeded G-104 reaches version 3 after the flag, removal and dispatch. Staff send `POST /api/gpus/G-104/receive` with version 3, Dallas warehouse, bench B-02 and a UUID request ID. PostgreSQL locks the GPU and checks the actor's request ID before the transition. The transaction updates custody, appends a receipt and inserts the work order. A partial unique index permits one open order per serial. The event and order share the serial and version. Together they supply the original 201 response with its order ID, bench, receipt time, serial, status and version 4.
 
 An identical retry returns the original response. A second receipt under a fresh ID returns 409. Reject a missing bench with 422 and a customer write with 403. A missing serial returns 404. On failure, roll back the entire change and preserve the original placement. See [FT-06](TICKETS.md#ft-06-receive-one-shipment-at-the-warehouse). Run the local app with `docker compose up -d --wait`. [The runbook](RUNBOOK.md) covers first builds and tests.
 

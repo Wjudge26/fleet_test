@@ -1,33 +1,25 @@
 # Milestone 2 handoff
 
-**Paused after FT-05 on M2.** [FT-04](https://trello.com/c/UUPtNRnZ) and [FT-05](https://trello.com/c/fa9EM3oL) passed local checks. Start with [FT-06](https://trello.com/c/JGeNEY74) when Billy resumes. Verify receiving before [FT-07](https://trello.com/c/CQlnw3wI) and the full Milestone 2 demo. See [run evidence](RUN.md) and [the backlog](TICKETS.md).
+**Milestone 2 passed locally on M2.** [FT-04](https://trello.com/c/UUPtNRnZ), [FT-05](https://trello.com/c/fa9EM3oL), [FT-06](https://trello.com/c/JGeNEY74), [FT-07](https://trello.com/c/CQlnw3wI) cover the site, receipt and customer history. Stop at the [three-minute demo](DEMO.md). See [run evidence](RUN.md) and [the backlog](TICKETS.md). Billy approved [decision 003](DECISIONS.md) across all four tickets.
 
 ## Resume
 
-Run `git status -sb -uall` and `git log -1 --oneline`. M2 includes Sprint 1, the PR workflow and the FT-04 and FT-05 handoff. Preserve newer local work.
+Run `git status -sb -uall` and `git log -1 --oneline`. FT-04 through FT-07 are committed on M2. Check the M2 pull request for hosted test results before merging.
 
-- Modified files include `app/main.py`, `app/templates/inventory.html`, `docs/RUN.md` and `docs/HANDOFF.md`.
-- New files include `app/static/service.js`, `db/migrations/003_service_events.sql`, `db/migrations/003_transit.sql`, `tests/test_handoff.py`.
-- Migrations run in filename order. The first 003 adds versioned events. The second adds transit and retains off-tower GPUs in the inventory view. Keep both before 004.
+- Application edits cover `app/main.py`, `app/static/inventory.css`, `app/static/service.js` and `app/templates/inventory.html`.
+- New files include `app/receiving.py`, `app/templates/receiving.html`, `app/templates/history.html`, `db/migrations/004_receiving.sql`, `tests/test_receiving.py`, `tests/test_history.py` and `docs/DEMO.md`.
+- Updated docs include ARCHITECTURE, UI, HANDOFF and RUN. Preserve the prior UI skill notes and the PR workflow. See [local checks](RUNBOOK.md#pull-request-checks). Hosted checks need a PR.
 
-## Pull request checks
+For a visual review in a new Codex chat, try `$ui-unslop Audit the G-104 lookup at phone width. Report findings only.` The [UI skill](../.agents/skills/ui-unslop/SKILL.md) covers screens. Use `$unslop` for prose.
 
-The [PR workflow](../.github/workflows/ci.yml) and [runbook instructions](RUNBOOK.md#pull-request-checks) are in `14ff139`. The workflow targets main and M2. The local smoke check passed with the nine M2 tests. A hosted PR run and a follow-up commit still need verification. See [RUN.md](RUN.md).
+## Local demo
 
-## Site demo
-
-1. Open [G-104](http://127.0.0.1:8001/?serial=G-104) as demo staff. Enter a cooling symptom and choose Flag GPU. Refresh. Acme still occupies Dallas T-07 slot 3. Staff see the symptom, actor and time.
-2. Check the serial, source and Dallas warehouse destination. Confirm physical removal. Open slots now includes slot 3. G-104 remains searchable under site custody.
-3. Look up G-104 again and confirm dispatch. Show the transport team and the three dated staff events. Explain that each action locks G-104 and commits the version and event together. A retry reads the original result even if another GPU has taken the slot.
-
-## Decisions and evidence
+Use [the saved order](http://127.0.0.1:8016/receiving?serial=G-104) and [Acme history](http://127.0.0.1:8016/gpus/G-104/history) while the disposable service runs. G-104 reached version 3 on dispatch. Receipt at B-02 returned 201 with work order 1 and version 4. Same-ID replay preserved the original result. A fresh ID returned 409. SQL showed four staff events and one order. The regular app on [port 8001](http://127.0.0.1:8001/) uses its original volume. At the check, G-104 was in transit there. Use the separate demo project for rehearsal.
 
 - Publish "Issue reported", "On the way to the warehouse" and "Received at the warehouse" once each with dates. Staff notes stay private. A receipt replay must keep the original order and dates. See the [walkthrough](TICKETS.md#ft-01-prove-the-first-handoff-on-paper).
 
-Billy reconfirmed [decision 003](DECISIONS.md) for all cards. The staff history stores the first two milestones. Removal has no public entry. FT-07 owns the customer history. The local demo uses a single Dallas warehouse and simulated staff identity.
+The customer view selects the original customer on the server and exposes only serial, status and dated milestones. The demo uses simulated identities and one Dallas warehouse. Run the [isolated tests](DEMO.md) to check rollback, concurrency and customer isolation. Token counts were unavailable.
 
-`docker compose run --build --rm --pull never tests` passed nine cases on disposable PostgreSQL. Forced history failures rolled back the flag and removal. After G-200 took slot 3, replay returned the original result and a fresh duplicate returned 409. The browser walkthrough and SQL checks used a temporary test schema. The test services are stopped. The regular app runs on http://127.0.0.1:8001 with its original volume. G-104 was in service at the checkpoint.
+## Next step
 
-## Next example
-
-Use disposable data to dispatch G-104, then receive at B-02. Expect one 201 with an order ID and version. Replay the same request ID and compare the original date and job. A fresh duplicate must return 409. Check the actual version after dispatch before coding the receipt. Review question for FT-06: Can a lost response and a second scan create two orders or change the first receipt date?
+When Billy starts the next milestone, read FT-08 and use the open work order. The review question is whether a failed repair test can ever authorize release. Stop here until that work is requested.

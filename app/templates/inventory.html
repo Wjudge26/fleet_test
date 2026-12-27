@@ -8,21 +8,22 @@
 </head>
 <body>
   <main>
+    {% set home = "/acme" if role == "acme" else "/" %}
     <header>
       <h1>GPU inventory</h1>
       <nav>
-        {% if vacancies %}<a href="/">All GPUs</a>{% else %}<a href="/?available=true">Open slots</a>{% endif %}
-        <a href="/openapi.json">API schema</a>
+        {% if vacancies %}<a href="{{ home }}">All GPUs</a>{% else %}<a href="{{ home }}?available=true">Open slots</a>{% endif %}
+        {% if role == "staff" %}<a href="/receiving">Receiving</a><a href="/acme">Acme demo</a><a href="/openapi.json">API schema</a>{% endif %}
       </nav>
     </header>
-    <form method="get" action="/" role="search">
+    <form method="get" action="{{ home }}" role="search">
       <label for="serial">GPU serial</label>
       <div class="lookup">
         <input type="search" id="serial" name="serial" value="{{ serial }}"
                placeholder="Scan or type a serial" autocomplete="off" autofocus
                onfocus="this.select()" oninput="document.getElementById('results').hidden = true; document.getElementById('service-detail')?.setAttribute('hidden', '')">
         <button type="submit">Look up</button>
-        <a href="/">Clear</a>
+        <a href="{{ home }}">Clear</a>
       </div>
     </form>
     <div id="results" class="inventory">
@@ -43,7 +44,12 @@
         <tbody>
           {% for card in cards %}
           <tr>
-            {% if not vacancies %}<th scope="row" data-label="Serial">{{ card.serial }}</th>{% endif %}
+            {% if not vacancies %}
+            <th scope="row" data-label="Serial">
+              {% if role == "acme" %}<a href="/gpus/{{ card.serial | urlencode }}/history">{{ card.serial }}</a>
+              {% else %}{{ card.serial }}{% endif %}
+            </th>
+            {% endif %}
             <td data-label="Customer">{{ card.customer }}</td>
             <td data-label="Site">{{ card.site or "Off tower" }}</td>
             <td data-label="Tower">{{ card.tower or "N/A" }}</td>
@@ -57,12 +63,14 @@
     </div>
     {% if detail %}
     <section id="service-detail" aria-label="Site service">
+      <p><a href="/receiving?serial={{ detail.serial | urlencode }}">Check receiving record</a></p>
       <p>Responsible team: {{ detail.custodian }}{% if detail.destination %} · Destination: {{ detail.destination }}{% endif %}</p>
       {% for event in detail.events %}
       <p>{{ event.occurred_at }} · {{ event.actor }} · {{ event.status }} · {{ event.custodian }}
         · {{ event.site }} {{ event.tower }} slot {{ event.slot }}
         {% if event.destination %} to {{ event.destination }}{% endif %}
         {% if event.symptom %} · {{ event.symptom }}{% endif %}
+        {% if event.order_id %} · Work order #{{ event.order_id }} · Bench {{ event.bench }}{% endif %}
         {% if event.milestone %} · {{ event.milestone }}{% endif %}</p>
       {% endfor %}
       {% set action = {"In service": "flag", "Installed": "flag", "Flagged": "remove", "Removed": "dispatch"}.get(detail.status) %}

@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
@@ -9,6 +10,7 @@ from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from app.database import connect, setup
+from app.receiving import BENCHES, Receive, receive_gpu
 
 
 @asynccontextmanager
@@ -22,6 +24,15 @@ APP_DIR = Path(__file__).parent
 templates = Jinja2Templates(directory=APP_DIR / "templates")
 app.mount("/static", StaticFiles(directory=APP_DIR / "static"), name="static")
 Role = Annotated[Literal["staff", "acme"], Header(alias="X-Demo-Role")]
+
+
+def utc_date(value):
+    if isinstance(value, str):
+        value = datetime.fromisoformat(value)
+    return value.astimezone(timezone.utc).strftime("%d %b %Y, %H:%M:%S UTC")
+
+
+templates.env.filters["utc_date"] = utc_date
 
 
 class Note(BaseModel):
@@ -56,6 +67,11 @@ def inventory(request: Request, role: Role = "staff", serial: str | None = None,
         "detail": detail, "request_id": uuid4(),
         "cards": cards, "role": role, "serial": serial or "", "lookup": serial is not None, "vacancies": vacancies,
     })
+
+
+@app.get("/acme")
+def acme_inventory(request: Request, serial: str | None = None, available: bool = False):
+    return inventory(request, "acme", serial, available)
 
 
 def inventory_rows(role, serial):
@@ -99,8 +115,9 @@ def get_gpu(serial: str, role: Role):
             if gpu:
                 gpu["events"] = db.execute(
                     """SELECT version, occurred_at, actor, action, symptom, source_slot_id, site,
-                              tower, slot, milestone, status, destination, custodian
-                       FROM gpu_events WHERE serial = %s AND version <= %s ORDER BY version""",
+                              tower, slot, milestone, status, destination, custodian, bench, order_id
+                       FROM gpu_events LEFT JOIN work_orders USING (serial, version)
+                       WHERE serial = %s AND version <= %s ORDER BY version""",
                     (serial, gpu["version"]),
                 ).fetchall()
         else:
@@ -112,6 +129,67 @@ def get_gpu(serial: str, role: Role):
     if not gpu:
         raise HTTPException(404, "GPU not found")
     return gpu
+
+
+@app.get("/api/gpus/{serial}/history")
+def history(serial: str, role: Role):
+    if role == "staff":
+        return get_gpu(serial, role)
+    with connect() as db:
+        # Scope the GPU and project only approved customer updates.
+        gpu = db.execute(
+            """SELECT g.serial, g.status,
+                      COALESCE(json_agg(json_build_object(
+                          'milestone', e.milestone, 'occurred_at', e.occurred_at
+                      ) ORDER BY e.version) FILTER (WHERE e.milestone IS NOT NULL), '[]') AS events
+               FROM gpus g LEFT JOIN gpu_events e
+                 ON e.serial = g.serial AND e.action IN ('flag', 'dispatch', 'receive')
+               WHERE g.serial = %s AND g.customer_id = %s
+               GROUP BY g.serial""", (serial, role)
+        ).fetchone()
+    if not gpu:
+        raise HTTPException(404, "GPU not found")
+    return gpu
+
+
+@app.get("/gpus/{serial}/history")
+def history_page(request: Request, serial: str, role: Role = "acme"):
+    return templates.TemplateResponse(request, "history.html", {"gpu": history(serial, role), "role": role})
+
+
+@app.api_route("/api/gpus/{serial}/history", methods=["POST", "PUT", "PATCH", "DELETE"], include_in_schema=False)
+@app.api_route("/gpus/{serial}/history", methods=["POST", "PUT", "PATCH", "DELETE"], include_in_schema=False)
+def reject_history_edit(serial: str):
+    raise HTTPException(403, "GPU history is read-only")
+
+
+@app.get("/receiving")
+def receiving(request: Request, role: Role = "staff", serial: str | None = None):
+    if role != "staff":
+        raise HTTPException(403, "Staff access required")
+    scan = serial.strip() if serial else ""
+    matches = inventory_rows(role, scan) if scan else []
+    gpu = get_gpu(matches[0]["serial"], role) if matches else None
+    error = None
+    if gpu:
+        gpu["customer"] = matches[0]["customer"]
+        if gpu["status"] == "In transit":
+            dispatch = gpu["events"][-1] if gpu["events"] else None
+            if (gpu["destination"] != "Dallas warehouse" or not dispatch
+                    or dispatch["action"] != "dispatch" or dispatch["destination"] != gpu["destination"]):
+                error = "Shipment mismatch. Check the dispatch record and destination."
+        elif gpu["status"] != "Received":
+            error = "This GPU has no shipment in transit. Check the serial."
+    elif serial is not None:
+        error = "GPU not found. Check the serial and try again." if scan else "Enter a GPU serial."
+    return templates.TemplateResponse(request, "receiving.html", {
+        "serial": scan, "gpu": gpu, "error": error, "benches": BENCHES, "request_id": uuid4(),
+    })
+
+
+@app.post("/api/gpus/{serial}/receive", status_code=201)
+def receive(serial: str, body: Receive, role: Role):
+    return receive_gpu(serial, body, role)
 
 
 @app.post("/api/gpus/{serial}/flag")
