@@ -25,6 +25,7 @@ Leave the lead in the main chat. The optional project_lead is available for a se
 
 - [ponytail](.agents/skills/ponytail/SKILL.md) guides the smallest complete change. Full by default, lite for discussing alternatives, ultra for challenging scope.
 - [unslop](.agents/skills/unslop/SKILL.md) edits prose for clarity. Use it in planning documents and explanations. Preserve code and precise terminology.
+- [ui-unslop](.agents/skills/ui-unslop/SKILL.md) reviews screen design. Try `$ui-unslop Audit the G-104 inventory lookup at phone width. Report findings only.` For an edit, name the screen and the behavior to preserve.
 
 ## Start
 
@@ -121,12 +122,13 @@ Leave the lead in the main chat. The optional project_lead is available for a se
 
 ## Provenance
 
-The Billy skills and agent definitions are locally written implementations of the earlier catalog. Their names describe their local behavior. They do not require upstream plugins or hooks. The two vendored skills retain their original MIT licenses beside their SKILL.md files.
+The Billy skills and agent definitions are locally written implementations of the earlier catalog. Their names describe their local behavior. They do not require upstream plugins or hooks. The original prose and coding skills retain their MIT licenses. The UI adaptation includes its own license and credit.
 
 - [Addy Osmani](https://github.com/addyosmani/agent-skills) for incrementally verified changes, tests and review roles
 - [Matt Pocock](https://github.com/mattpocock/skills) for interviews, spec, tickets and handoffs
 - [Gradatim](https://github.com/citakilkay/gradatim) for keeping decisions, tasks and release evidence together
 - [pstack](https://github.com/cursor/plugins/tree/main/pstack) for playbook routing, tracing and the original [unslop](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md)
+- [UI Unslop](.agents/skills/ui-unslop/SKILL.md) adapts [Damir Sokolovsky's Unslop](https://github.com/heydamir/unslop/tree/86c7e48a902b3ebab404a79489efdf16ae068773/skills/unslop) for Fleet Test under [CC BY 4.0](.agents/skills/ui-unslop/LICENSE).
 - [Ponytail](https://github.com/DietrichGebert/ponytail) for the original coding skill
 
 Check repo paths using the [Codex skills](https://developers.openai.com/codex/skills/) and [subagent](https://developers.openai.com/codex/subagents/) guides. A fresh chat opened in this repo tests discovery. Confirm role availability before counting a delegated check.

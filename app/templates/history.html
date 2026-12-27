@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ gpu.serial }} history | Fleet Test</title>
+  <link rel="stylesheet" href="/static/inventory.css">
+</head>
+<body>
+  <main class="handoff">
+    <header>
+      <h1>{{ gpu.serial }} history</h1>
+      <a href="{{ '/acme' if role == 'acme' else '/' }}">GPU inventory</a>
+    </header>
+    <section class="sheet">
+      <h2>{{ role | capitalize }} demo · {{ gpu.status }}</h2>
+      {% if role == "acme" %}
+      <p>{{ {
+        "Flagged": "A site technician will confirm removal.",
+        "Removed": "The GPU is waiting for pickup.",
+        "In transit": "The warehouse will confirm arrival.",
+        "Received": "The warehouse team will inspect the GPU."
+      }.get(gpu.status, "Your GPU is installed.") }}</p>
+      {% endif %}
+      {% if gpu.events %}
+      <ol class="timeline">
+        {% for event in gpu.events %}
+        <li>
+          <strong>{{ event.milestone or event.status }}</strong>
+          <time datetime="{{ event.occurred_at.isoformat() if role == 'staff' else event.occurred_at }}">{{ event.occurred_at | utc_date }}</time>
+          {% if role == 'staff' %}
+          <p>{{ event.actor }} · {{ event.custodian }} · {{ event.site }} {{ event.tower }} slot {{ event.slot }}
+            {% if event.symptom %} · {{ event.symptom }}{% endif %}
+            {% if event.order_id %} · Work order #{{ event.order_id }} · Bench {{ event.bench }}{% endif %}</p>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <p>No updates yet.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

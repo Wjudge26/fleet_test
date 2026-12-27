@@ -4,7 +4,7 @@
 
 ![Warehouse worker looking up G-104 before receipt](RECEIVING.png)
 
-The image shows a proposed scan just before receipt. The current app lists installed GPUs. Start with that table and a serial search. Keep the server-rendered templates, CSS and simple form controls. Use the same serial detail page throughout the job.
+The mockup shows a match before receipt. Open [Receiving](http://127.0.0.1:8001/receiving) from staff inventory and scan a dispatched serial. Staff can see the source, destination, bench and work order. The [Acme demo](http://127.0.0.1:8001/acme) links to each owned GPU's dated history. See [the three-minute demo](DEMO.md).
 
 | Who | Screen | Main action | What confirms the change |
 |---|---|---|---|

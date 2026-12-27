@@ -1,36 +1,25 @@
 # Milestone 2 handoff
 
-**Paused before FT-04.** Billy is moving this work to a new main chat in the same Fleet Test checkout. The [Trello board](https://trello.com/b/OeLd7RBF/fleet-test) holds the approved tickets, task checklists and live progress. Use the existing cards [FT-04](https://trello.com/c/UUPtNRnZ) · [FT-05](https://trello.com/c/fa9EM3oL) · [FT-06](https://trello.com/c/JGeNEY74) · [FT-07](https://trello.com/c/CQlnw3wI). See [the local backlog](TICKETS.md) for the dependency diagram. Start with FT-04 when Billy requests implementation.
+**Milestone 2 passed locally on M2.** [FT-04](https://trello.com/c/UUPtNRnZ), [FT-05](https://trello.com/c/fa9EM3oL), [FT-06](https://trello.com/c/JGeNEY74), [FT-07](https://trello.com/c/CQlnw3wI) cover the site, receipt and customer history. Stop at the [three-minute demo](DEMO.md). See [run evidence](RUN.md) and [the backlog](TICKETS.md). Billy approved [decision 003](DECISIONS.md) across all four tickets.
 
-## Resume in a fresh chat
+## Resume
 
-Use the main chat as the feature lead. The optional project_lead profile can only plan and cannot delegate. Start with `$resume`. Read [AGENTS.md](../AGENTS.md), [PROJECT.md](../PROJECT.md) and the latest [run evidence](RUN.md). Compare `git status -sb -uall` and `git log -1 --oneline` with this checkpoint before editing. Read the actual Trello acceptance criteria when Billy authorizes Trello access. A stale local status needs reconciliation.
+Run `git status -sb -uall` and `git log -1 --oneline`. FT-04 through FT-07 are committed on M2. Check the M2 pull request for hosted test results before merging.
 
-At handoff, main is one commit ahead of origin/main at `b64bfc6`. **The Sprint 1 changes are uncommitted.** Open the same local folder to keep them. A branch or worktree created from HEAD alone lacks the inventory upgrade. For an isolated worktree, first save the intended work in a reviewed local commit. Leave the unrelated editor settings and private .env out. Preserve any newer work.
+- Application edits cover `app/main.py`, `app/static/inventory.css`, `app/static/service.js` and `app/templates/inventory.html`.
+- New files include `app/receiving.py`, `app/templates/receiving.html`, `app/templates/history.html`, `db/migrations/004_receiving.sql`, `tests/test_receiving.py`, `tests/test_history.py` and `docs/DEMO.md`.
+- Updated docs include ARCHITECTURE, UI, HANDOFF and RUN. Preserve the prior UI skill notes and the PR workflow. See [local checks](RUNBOOK.md#pull-request-checks). Hosted checks need a PR.
 
-- Modified code and seed files: `app/database.py`, `app/main.py`, `app/static/inventory.css`, `app/templates/inventory.html`, `db/seed.sql`.
-- Untracked sprint files: `db/migrations/002_slots.sql`, `tests/test_lookup.py` and `tests/test_placement.py`. Include all three in any checkpoint.
-- Modified project docs: ARCHITECTURE, DECISIONS, HANDOFF, PLAN, PRD, RUN, RUNBOOK, SKILLS, SPEC, SYSTEM and TICKETS under docs/, plus the WORKFLOWS.svg and WORKFLOWS.png map.
+For a visual review in a new Codex chat, try `$ui-unslop Audit the G-104 lookup at phone width. Report findings only.` The [UI skill](../.agents/skills/ui-unslop/SKILL.md) covers screens. Use `$unslop` for prose.
 
-## What carries forward
+## Local demo
 
-FT-01, FT-02 and FT-03 are Verified. FT-01 was a paper example. Serial lookup and the slot catalog run locally. FT-04 is Ready. FT-05 through FT-07 await their predecessors. FT-13 is a separate performance benchmark outside M2. Keep repair, installation and ML outside this handoff.
+Use [the saved order](http://127.0.0.1:8016/receiving?serial=G-104) and [Acme history](http://127.0.0.1:8016/gpus/G-104/history) while the disposable service runs. G-104 reached version 3 on dispatch. Receipt at B-02 returned 201 with work order 1 and version 4. Same-ID replay preserved the original result. A fresh ID returned 409. SQL showed four staff events and one order. The regular app on [port 8001](http://127.0.0.1:8001/) uses its original volume. At the check, G-104 was in transit there. Use the separate demo project for rehearsal.
 
-- [Decisions 001 through 003](DECISIONS.md) and [W1, W3 and W3a](SPEC.md) govern the handoff. The same GPU belongs to its original customer across sites. Flagging keeps its slot occupied. Confirmed physical removal frees it. Dispatch publishes the transit message.
 - Publish "Issue reported", "On the way to the warehouse" and "Received at the warehouse" once each with dates. Staff notes stay private. A receipt replay must keep the original order and dates. See the [walkthrough](TICKETS.md#ft-01-prove-the-first-handoff-on-paper).
-- [Migration 002](../db/migrations/002_slots.sql) requires every installed card to have a slot. The inventory view uses an inner join. When FT-05 comes up, check that a removed card can still be found and retains its history. Keep migration 002 intact.
-- The previous trial used all four delegated assignments once. Billy can authorize a new budget in the new chat. Otherwise work inline. Keep one writer per shared file. Keep the run log and handoff with the lead. Save actual timings and available token figures. Token figures were unavailable in the previous run.
 
-## Local verification and demo
+The customer view selects the original customer on the server and exposes only serial, status and dated milestones. The demo uses simulated identities and one Dallas warehouse. Run the [isolated tests](DEMO.md) to check rollback, concurrency and customer isolation. Token counts were unavailable.
 
-At handoff, `docker compose ps --all` showed the app running on 127.0.0.1:8001 and PostgreSQL healthy. The disposable test database was stopped. Check `docker compose port app 8000` on resume. [RUNBOOK.md](RUNBOOK.md) covers startup, role examples and test isolation.
+## Next step
 
-The combined `docker compose run --build --rm tests` passed all five cases. A later `docker compose run --rm --pull never tests` matched all ten app, SQL and test inputs and passed five cases with one dependency warning. Chrome passed keyboard and phone-width checks. The placement and staff note survived `docker compose restart app db`. A physical scanner remains untested. Demo identities are simulated. Use only disposable PostgreSQL for destructive checks.
-
-1. Open [inventory](http://127.0.0.1:8001/). Type G-104 and press Enter. Show Acme in Dallas, T-07, slot 3. Type an unknown serial. The old result disappears and Enter shows the error. Scan G-106 to try again.
-2. Select Clear and then [Open slots](http://127.0.0.1:8001/?available=true). Show the vacant Acme position in Austin, T-12, slot 5. Use [the customer example](RUNBOOK.md#demo-serial-lookup-and-vacancies) to compare Acme with staff.
-3. Explain the database rule aloud. "We keep an inventory of real slots. Each GPU references a slot for its original customer, and PostgreSQL allows one occupant. A vacancy is a catalog position with no occupant."
-
-## First action
-
-Ask the new lead to show the FT-04 acceptance example before editing. After a flag, G-104 still occupies slot 3 and the first milestone is "Issue reported". An independent reviewer should check one question. If saving the event fails, does the flag roll back while placement, ownership and the staff note stay intact?
+When Billy starts the next milestone, read FT-08 and use the open work order. The review question is whether a failed repair test can ever authorize release. Stop here until that work is requested.
