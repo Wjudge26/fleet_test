@@ -43,8 +43,16 @@ jobs:
           export POSTGRES_PASSWORD="$(openssl rand -hex 24)"
           docker compose up -d --build --wait app
           address=$(docker compose port app 8000)
-          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 \
-            "http://$address/" -o inventory.html
+          # Docker can accept the connection before Uvicorn is ready and reset it.
+          for attempt in {1..11}; do
+            curl --fail --silent --show-error --max-time 5 "http://$address/" -o inventory.html && break
+            code=$?
+            if [[ $attempt == 11 || ( $code != 7 && $code != 56 ) ]]; then
+              docker compose logs --tail 50 app
+              exit "$code"
+            fi
+            sleep 1
+          done
           grep -Fq 'G-104' inventory.html
           curl --fail --silent --show-error "http://$address/static/inventory.css" -o inventory.css
           test -s inventory.css
