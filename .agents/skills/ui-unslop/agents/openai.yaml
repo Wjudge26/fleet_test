@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Unslop"
+  short_description: "Audit and refine interface layout, typography and states"
+  default_prompt: "Use $ui-unslop to audit this screen and propose a design direction before editing."
